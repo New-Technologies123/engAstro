@@ -12,7 +12,7 @@ export const Gallery = ({ photos = [] }: TProps) => {
   const [isOpenModal, setIsOpenModal] = useState<boolean>(false);
   const [isTouchDevice, setIsTouchDevice] = useState<boolean>(false);
 
-  // Определяем touch-устройство и добавляем класс на body
+  // Detect touch devices and add a class to the body
   useEffect(() => {
     const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     setIsTouchDevice(isTouch);
@@ -56,11 +56,11 @@ export const Gallery = ({ photos = [] }: TProps) => {
         <img 
           className={Styles.thumbnail} 
           src={showPhoto?.src} 
-          alt={showPhoto?.alt || 'Фото'} 
+          alt={showPhoto?.alt || 'Photo'} 
         />
         
         <div className={Styles.imageOverlay}>
-          <span className={Styles.zoomText}>🔍 Увеличить</span>
+          <span className={Styles.zoomText}>🔍 Enlarge</span>
         </div>
 
         {photos.length > 1 && (

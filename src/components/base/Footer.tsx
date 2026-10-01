@@ -1,71 +1,190 @@
-import logoRu from '../../images/logo_fut_en.webp';
+import logoEn from '../../images/logo_fut_en.webp';
 import Styles from './footer.module.scss';
 
+const CATALOG_LINKS = [
+  { label: 'Products', href: '/products/' },
+  { label: 'Services', href: '/services/' },
+];
+
+const COMPANY_LINKS = [
+  { label: 'About', href: '/about/' },
+  { label: 'Documents', href: '/documents/' },
+  { label: 'News', href: '/news/' },
+  { label: 'Contacts', href: '/contact/' },
+];
+
+const DOCUMENT_LINKS = [
+  {
+    label: 'Personal Data Processing Agreement',
+    href: '/file/personal_data.pdf',
+  },
+  {
+    label: 'Privacy Policy',
+    href: '/file/privacy_policy.pdf',
+  },
+];
+
 export const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className={Styles.footer}>
       <div className={Styles.container}>
-        {/* Logo and Social Media */}
-        <div className={Styles.topSection}>
-          <div className={Styles.leftSection}>
-            <div className={Styles.infa}>
-              <div className={Styles.logoContainer}>
-                <img src={logoRu.src} alt="New Technologies" />
-              </div>
-              {/* Contacts */}
-              <div className={Styles.contactInfo}>
-                <p>Ufa, Zaki Validi St. 32/2</p>
-                <p><a href="tel:+73472939333">+7 (347) 293-93-33</a></p>
-                <p><a href="mailto:nt@tech-new.ru">nt@tech-new.ru</a></p>
-              </div>
-            </div>
 
-            {/* Files Block */}
-            <div className={Styles.filesBlock}>
-              <ul>
-                <li>
-                  <a href="/file/personal_data.pdf" target="_blank" rel="noopener noreferrer">
-                    Personal Data Processing Agreement
-                  </a>
-                </li>
-                <li>
-                  <a href="/file/privacy_policy.pdf" target="_blank" rel="noopener noreferrer">
-                    Privacy Policy
-                  </a>
-                </li>
-              </ul>
+        <div className={Styles.footerMain}>
+
+          {/* BRAND */}
+          <div className={Styles.brandBlock}>
+            <a
+              href="/home/"
+              className={Styles.logo}
+              aria-label="New Technologies — home"
+            >
+              <img
+                src={logoEn.src}
+                alt="IPP New Technologies"
+              />
+            </a>
+
+            <p className={Styles.brandText}>
+              An engineering and manufacturing company
+              developing technology solutions for the oil
+              and gas industry.
+            </p>
+
+            <div className={Styles.companyMeta}>
+              <span>UFA</span>
+              <i />
+              <span>RUSSIA</span>
+              <i />
+              <span>EST. 2005</span>
             </div>
           </div>
 
-          {/* Navigation */}
-          <div className={Styles.navSections}>
-            <div className={Styles.navColumn}>
-              <h3>Catalog</h3>
-              <ul>
-                <li><a href="/products/">Products</a></li>
-                <li><a href="/services/">Services</a></li>
-              </ul>
-              <h3>Careers</h3>
-              <ul>
-                <li><a href="/careers/">Open Positions</a></li>
-              </ul>
-            </div>
-            <div className={Styles.navColumn}>
-              <h3>Company</h3>
-              <ul>
-                <li><a href="/about/">About Us</a></li>
-                <li><a href="/documents/">Documents</a></li>
-                <li><a href="/news/">News</a></li>
-                <li><a href="/contact/">Contacts</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>        
-      </div>
+          {/* CONTACTS */}
+          <div className={Styles.contactBlock}>
+            <span className={Styles.label}>
+              Contacts
+            </span>
 
-      {/* Bottom Section */}
-      <div className={Styles.footerBottom}>
-        <p>© {new Date().getFullYear()} New Technologies Engineering and Production Enterprise LLC. All rights reserved.</p>
+            <a
+              href="tel:+73472939333"
+              className={Styles.phone}
+            >
+              +7 (347) 293-93-33
+            </a>
+
+            <a
+              href="mailto:nt@tech-new.ru"
+              className={Styles.email}
+            >
+              nt@tech-new.ru
+            </a>
+
+            <p className={Styles.address}>
+              Ufa, 32/2 Zaki Validi St.
+            </p>
+          </div>
+
+          {/* NAVIGATION */}
+          <nav className={Styles.navigation}>
+            <div className={Styles.navColumn}>
+              <span className={Styles.label}>
+                Catalog
+              </span>
+
+              <ul>
+                {CATALOG_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <div className={Styles.careerGroup}>
+                <span className={Styles.label}>
+                  Careers
+                </span>
+
+                <ul>
+                  <li>
+                    <a href="/careers/">
+                      Open positions
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className={Styles.navColumn}>
+              <span className={Styles.label}>
+                Company
+              </span>
+
+              <ul>
+                {COMPANY_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </nav>
+
+          {/* CTA */}
+          <div className={Styles.ctaBlock}>
+            <span className={Styles.label}>
+              Let's work together
+            </span>
+
+            <p>
+              Let's discuss your equipment,
+              project, or specifications.
+            </p>
+
+            <a
+              href="/contact/"
+              className={Styles.ctaLink}
+            >
+              Contact us
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        {/* DOCUMENTS */}
+        <div className={Styles.documents}>
+          <span className={Styles.documentsLabel}>
+            Legal information
+          </span>
+
+          <div className={Styles.documentsList}>
+            {DOCUMENT_LINKS.map((document) => (
+              <a
+                key={document.href}
+                href={document.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {document.label}
+                <span>↗</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* BOTTOM */}
+        <div className={Styles.footerBottom}>
+          <p>
+            © {currentYear} "New Technologies" EPE LLC.
+            All rights reserved.
+          </p>
+        </div>
+
       </div>
     </footer>
   );

@@ -11,6 +11,7 @@ import news_10 from '../../../images/news/news_10.webp';
 import news_11 from '../../../images/news/news_11.webp';
 import news_12 from '../../../images/news/news_12.webp';
 import news_13 from '../../../images/news/news_13.webp';
+import news_14 from '../../../images/news/news_14.webp';
 
 export type TPhoto = {
   id: number;
@@ -32,12 +33,30 @@ export const NEWS_DATA: TNewsItem[] = [
   {
     id: 1,
     category: 'Exhibition',
+    date: 'September 2026',
+    title: 'Invitation to KIOGE 2026',
+    description: 'We Invite You to Visit Our Stand at KIOGE 2026 in Kazakhstan',
+    photos: [
+      { id: 1, src: news_14.src, alt: 'KIOGE 2026' },
+    ],
+    content: [
+      '“New Technologies” EPE LLC will participate in the international Oil & Gas Exhibition KIOGE 2026, which will be held in Almaty from 30 September to 2 October 2026.',
+      'We invite you to visit our stand to discuss solutions for the measurement, accounting, and preparation of well production, including Automated Group Metering Skids, Mobile Metering skids, equipment, and components for oil and gas facilities.',
+      'At the stand, our specialists will present the company’s products, available configuration options, and the technical capabilities of our equipment. We will also introduce our latest development — a trailer-mounted mobile metering unit.',
+      'We will be pleased to discuss your requirements and help select the most suitable solution for your specific project.',
+      'We look forward to welcoming you at: Stand No. 11-258/1, Pavilion No. 11 Atakent Exhibition Centre 42 Timiryazev Street, Almaty',
+      'Get your free ticket on the KIOGE website using promo code OILTJJ4NMX.',      
+    ]
+  },
+  {
+    id: 2,
+    category: 'Exhibition',
     date: 'March 2026',
     title: 'Participation in EGYPES 2026',
     description: 'Successful participation in the Egypt Energy Show in Cairo',
     photos: [
-      { id: 1, src: news_12.src, alt: 'EGYPES 2026' },
-      { id: 2, src: news_13.src, alt: 'EGYPES 2026' },
+      { id: 1, src: news_13.src, alt: 'EGYPES 2026' },
+      { id: 2, src: news_12.src, alt: 'EGYPES 2026' },
     ],
     content: [
       'We are pleased to announce that "New Technologies" Engineering and Production Enterprise LLC has successfully taken part in the Egypt Energy Show (EGYPES) 2026, held recently in Cairo.',
@@ -51,10 +70,10 @@ export const NEWS_DATA: TNewsItem[] = [
     ]
   },
   {
-    id: 2,
+    id: 3,
     category: 'Partnership',
     date: 'December 2025',
-    title: 'Inclusion in SOCAR\'s Approved Vendor List',
+    title: 'SOCAR AVL inclusion',
     description: '"New Technologies" LLC has been included in SOCAR\'s approved supplier list',
     photos: [
       { id: 1, src: news_11.src, alt: 'SOCAR' }
@@ -66,7 +85,7 @@ export const NEWS_DATA: TNewsItem[] = [
     ]
   },
   {
-    id: 3,
+    id: 4,
     category: 'Exhibition',
     date: 'November 2025',
     title: 'Participation in ADIPEC-2025',
@@ -83,7 +102,7 @@ export const NEWS_DATA: TNewsItem[] = [
     ]
   },
   {
-    id: 4,
+    id: 5,
     category: 'Exhibition',
     date: 'June 2025',
     title: 'Caspian Oil & Gas 2025',
@@ -98,7 +117,7 @@ export const NEWS_DATA: TNewsItem[] = [
     ]
   },
   {
-    id: 5,
+    id: 6,
     category: 'Ecology',
     date: 'June 2025',
     title: 'Tree Planting in Baku',
@@ -113,7 +132,7 @@ export const NEWS_DATA: TNewsItem[] = [
     ]
   },
   {
-    id: 6,
+    id: 7,
     category: 'Award',
     date: 'March 2025',
     title: 'Award Ceremony for the General Director',
@@ -126,7 +145,7 @@ export const NEWS_DATA: TNewsItem[] = [
     ]
   },
   {
-    id: 7,
+    id: 8,
     category: 'Exhibition',
     date: 'September 2024',
     title: 'Participation in KIOGE 2024',
@@ -141,10 +160,10 @@ export const NEWS_DATA: TNewsItem[] = [
     ]
   },
   {
-    id: 8,
+    id: 9,
     category: 'Award',
     date: '2022',
-    title: '2nd Place in the "Exporter of the Year" Competition',
+    title: '2nd Place — "Exporter of the Year"',
     description: 'Breakthrough of the Year among small and medium-sized enterprises',
     photos: [
       { id: 1, src: news_3.src, alt: 'Exporter of the Year' }

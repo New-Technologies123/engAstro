@@ -345,7 +345,7 @@ export const Contact = () => {
 
                 <div>
                   <strong>
-                    ИПП «Новые Технологии»
+                    "New Technologies" EPE LLC
                   </strong>
 
                   <span>

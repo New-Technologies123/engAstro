@@ -97,7 +97,7 @@ export const GalleryModal = ({ openPhotoId, photos, onClose }: TProps) => {
         <button
           className={`${Styles.close} ${isTouchDevice ? Styles.touchDevice : ''}`}
           onClick={handleCloseClick}
-          aria-label="Закрыть"
+          aria-label="Close"
         >
           ✕
         </button>
@@ -119,14 +119,14 @@ export const GalleryModal = ({ openPhotoId, photos, onClose }: TProps) => {
             <button
               className={`${Styles.navButton} ${Styles.previous} ${isTouchDevice ? Styles.touchDevice : ''}`}
               onClick={(e) => handleNavClick(e, previousPhoto)}
-              aria-label="Предыдущее фото"
+              aria-label="Previous photo"
             >
               ‹
             </button>
             <button
               className={`${Styles.navButton} ${Styles.next} ${isTouchDevice ? Styles.touchDevice : ''}`}
               onClick={(e) => handleNavClick(e, nextPhoto)}
-              aria-label="Следующее фото"
+              aria-label="Next photo"
             >
               ›
             </button>
