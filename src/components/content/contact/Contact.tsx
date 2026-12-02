@@ -13,23 +13,26 @@ export const Contact = () => {
     return () => window.clearTimeout(timer);
   }, []);
 
+  const officeMapUrl =
+    'https://2gis.ru/ufa/firm/70000001088836817/55.935872%2C54.720355?m=55.935872%2C54.720355%2F16';
+
   const contacts = [
     {
       type: 'office',
-      title: 'Office address',
-      text: '32/2, Zeki Velidi St., Ufa, Republic of Bashkortostan, Russian Federation, 450076',
+      title: 'Office',
+      text: '450076, Russian Federation, Republic of Bashkortostan, Ufa, 32/2 Zeki Velidi St.',
       icon: (
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
         </svg>
       ),
-      link: null,
-      external: false,
+      link: officeMapUrl,
+      external: true,
     },
     {
       type: 'production',
-      title: 'Production',
-      text: '16/2, Blagovarskaya St., Ufa, Republic of Bashkortostan, Russian Federation, 450019',
+      title: 'Production facility',
+      text: '450019, Russian Federation, Republic of Bashkortostan, Ufa, 16/2 Blagovarskaya St.',
       icon: (
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3 21V9l7-4v4l7-4v4l4-2v14H3zm4-3h2v-5H7v5zm4 0h2v-8h-2v8zm4 0h2v-5h-2v5z" />
@@ -41,7 +44,7 @@ export const Contact = () => {
     {
       type: 'legal',
       title: 'Registered address',
-      text: '32/2, Zeki Velidi St., Ufa, Republic of Bashkortostan, Russian Federation, 450076',
+      text: '450076, Russian Federation, Republic of Bashkortostan, Ufa, 32/2 Zeki Velidi St.',
       icon: (
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4.18l6 2.67v3.14c0 3.83-2.47 7.55-6 8.91-3.53-1.36-6-5.08-6-8.91V7.85l6-2.67z" />
@@ -52,26 +55,14 @@ export const Contact = () => {
     },
     {
       type: 'phone',
-      title: 'For inquiries regarding job vacancies, please call',
-      text: '+7(347) 293-93-33',
+      title: 'Product inquiries',
+      text: '+7(347) 293-93-33, ext. 1280',
       icon: (
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z" />
         </svg>
       ),
-      link: 'tel:+73472939333',
-      external: false,
-    },
-    {
-      type: 'phone-export',
-      title: 'For export inquiries, please call',
-      text: '1231',
-      icon: (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z" />
-        </svg>
-      ),
-      link: 'tel:1231',
+      link: null,
       external: false,
     },
     {
@@ -83,7 +74,7 @@ export const Contact = () => {
           <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
         </svg>
       ),
-      link: 'mailto:nt@tech-new.ru',
+      link: null,
       external: false,
     },
   ];
@@ -104,16 +95,10 @@ export const Contact = () => {
       <main
         className={`${Styles.wrapper} ${loaded ? Styles.loaded : ''}`}
       >
-        {/* =====================================================
-            HERO
-            ===================================================== */}
         <header className={Styles.hero}>
           <div className={Styles.heroMeta}>
             <span className={Styles.heroNumber}>01</span>
-
-            <span className={Styles.eyebrow}>
-              Contact us
-            </span>
+            <span className={Styles.eyebrow}>Contact us</span>
           </div>
 
           <div className={Styles.heroGrid}>
@@ -137,14 +122,7 @@ export const Contact = () => {
           </div>
         </header>
 
-        {/* =====================================================
-            CONTENT
-            ===================================================== */}
         <div className={Styles.content}>
-
-          {/* ===================================================
-              CONTACT INFORMATION
-              =================================================== */}
           <section
             className={Styles.leftColumn}
             aria-label="Contact information"
@@ -152,7 +130,6 @@ export const Contact = () => {
             <div className={Styles.sectionHeading}>
               <div>
                 <span className={Styles.sectionNumber}>02</span>
-
                 <h2>Contact information</h2>
               </div>
 
@@ -171,9 +148,13 @@ export const Contact = () => {
                 return (
                   <div
                     key={contact.type}
-                    className={`${Styles.contactCard} ${
-                      isPrimary ? Styles.primaryCard : ''
-                    }`}
+                    className={[
+                      Styles.contactCard,
+                      isPrimary && Styles.primaryCard,
+                      contact.type === 'legal' && Styles.legalCard,
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
                     style={
                       {
                         '--delay': `${index * 65}ms`,
@@ -230,9 +211,6 @@ export const Contact = () => {
               })}
             </div>
 
-            {/* =================================================
-                COMPANY DETAILS
-                ================================================= */}
             <div className={Styles.details}>
               <div className={Styles.detailsTop}>
                 <div className={Styles.detailsTitle}>
@@ -240,16 +218,11 @@ export const Contact = () => {
                     03 · Company details
                   </span>
 
-                  <h2>
-                    Legal information
-                  </h2>
+                  <h2>Legal information</h2>
                 </div>
 
                 <div className={Styles.detailsIcon}>
-                  <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M6 2h9l4 4v16H6V2zm8 1.5V7h3.5L14 3.5zM8 10v1.5h8V10H8zm0 3.5V15h8v-1.5H8zm0 3.5v1.5h5v-1.5H8z" />
                   </svg>
                 </div>
@@ -274,9 +247,6 @@ export const Contact = () => {
             </div>
           </section>
 
-          {/* ===================================================
-              MAP
-              =================================================== */}
           <section
             className={Styles.mapSection}
             aria-label="Office map"
@@ -284,30 +254,25 @@ export const Contact = () => {
             <div className={Styles.mapHeader}>
               <div className={Styles.mapTitleBlock}>
                 <div className={Styles.mapMeta}>
-                  <span className={Styles.sectionNumber}>
-                    04
-                  </span>
+                  <span className={Styles.sectionNumber}>04</span>
 
                   <span className={Styles.mapEyebrow}>
                     Find us on the map
                   </span>
                 </div>
 
-                <h2>Office in Ufa</h2>
+                <h2>Our office in Ufa</h2>
               </div>
 
               <a
-                href="https://2gis.ru/ufa/firm/70000001088836817/55.935872%2C54.720355?m=55.935872%2C54.720355%2F16"
+                href={officeMapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={Styles.mapLink}
               >
                 <span>Open in 2GIS</span>
 
-                <svg
-                  viewBox="0 0 20 20"
-                  aria-hidden="true"
-                >
+                <svg viewBox="0 0 20 20" aria-hidden="true">
                   <path
                     d="M5 15L15 5M7 5h8v8"
                     fill="none"
@@ -322,12 +287,12 @@ export const Contact = () => {
 
             <div className={Styles.mapContainer}>
               <iframe
-                src="https://yandex.ru/map-widget/v1/?um=constructor%3A7e310988bcfd232d57415d059b582e872e6f9b30a42d2aad2a15aa82885ad21f&amp;source=constructor"
+                src="https://yandex.ru/map-widget/v1/?um=constructor%3A7e310988bcfd232d57415d059b582e872e6f9b30a42d2aad2a15aa82885ad21f&source=constructor"
                 frameBorder="0"
                 allowFullScreen
                 aria-hidden="false"
                 tabIndex={0}
-                title="Office map"
+                title="Office location of New Technologies EPE LLC"
                 loading="lazy"
               />
 
@@ -335,29 +300,20 @@ export const Contact = () => {
 
               <div className={Styles.mapBadge}>
                 <div className={Styles.mapBadgeIcon}>
-                  <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z" />
                   </svg>
                 </div>
 
                 <div>
-                  <strong>
-                    "New Technologies" EPE LLC
-                  </strong>
-
-                  <span>
-                    32/2 Zeki Velidi St. · Ufa
-                  </span>
+                  <strong>New Technologies EPE LLC</strong>
+                  <span>32/2 Zeki Velidi St. · Ufa</span>
                 </div>
               </div>
             </div>
           </section>
         </div>
       </main>
-
       <BackToTop />
     </>
   );

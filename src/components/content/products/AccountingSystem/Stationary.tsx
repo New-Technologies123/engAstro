@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Styles from "../products.module.scss";
-import back from '../../../../images/back.svg'
+import back from "../../../../images/back.svg";
 import product_1 from "../../../../images/products/product_1.webp";
 
 import { BigPhoto } from "../../../ui/big-photo/BigPhoto";
@@ -9,6 +9,15 @@ import { BackToTop } from "../../../ui/back-to-top/BackToTop";
 export const Stationary = () => {
   const [bigPhoto, setBigPhoto] = useState<string | null>(null);
   const heroImageRef = useRef<HTMLDivElement>(null);
+
+  // URL документа DOCX
+  const documentUrl =
+    "https://eng.tech-new.ru/survey/agzu_stationary.docx";
+
+  // URL для просмотра документа в браузере
+  const officeViewerUrl = `https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(
+    documentUrl
+  )}`;
 
   const onBack = () => {
     window.location.href = "/products/accounting-system";
@@ -55,19 +64,27 @@ export const Stationary = () => {
   return (
     <>
       <div className={Styles.page}>
-        <button className={Styles.backButton} onClick={onBack}>
-          <img src={back.src} alt=""/>
+        <button
+          className={Styles.backButton}
+          onClick={onBack}
+          aria-label="Back to products"
+        >
+          <img src={back.src} alt="Back" />
         </button>
+
+        {/* HERO */}
 
         <section className={Styles.hero}>
           <div className={Styles.heroText}>
-            <h1>"Sputnik-massomer NT.1" the 
-              <span> stationary </span> 
-              automated group metering skid           
+            <h1>
+              Sputnik Mass Meter NT.1
+              <span> Stationary Version </span>
             </h1>
 
             <p>
-              The stationary skid for measuring mass and mass flow rate of the total well fluid and volume flow rate of free petroleum gas after separation
+              A stationary unit designed to measure the mass and mass flow
+              rate of total well fluid, as well as the volumetric flow rate
+              of free petroleum gas after separation.
             </p>
 
             <div className={Styles.heroButtons}>
@@ -75,10 +92,14 @@ export const Stationary = () => {
                 className={Styles.primaryBtn}
                 onClick={() => setBigPhoto(product_1.src)}
               >
-                See images
+                View Images
               </button>
-              <button className={Styles.secondaryBtn} onClick={onDoc}>
-                Files
+
+              <button
+                className={Styles.secondaryBtn}
+                onClick={onDoc}
+              >
+                Documents
               </button>
             </div>
           </div>
@@ -89,7 +110,11 @@ export const Stationary = () => {
               ref={heroImageRef}
               onClick={() => setBigPhoto(product_1.src)}
             >
-              <img src={product_1.src} alt="АГЗУ стационарная" className={Styles.mainImage} />
+              <img
+                src={product_1.src}
+                alt="Stationary automated group metering unit"
+                className={Styles.mainImage}
+              />
 
               <div className={Styles.imageOverlay}>
                 <span className={Styles.zoomText}>
@@ -100,50 +125,127 @@ export const Stationary = () => {
           </div>
         </section>
 
-        {/* FEATURES */}
+        {/* APPLICATIONS */}
 
         <section className={Styles.features}>
-          <h2>Scope of application</h2>
+          <h2>Applications</h2>
 
           <div className={Styles.featuresGrid}>
             <div className={Styles.featureCard}>
               <p>
-                to measure mass and mass flow rate of the total well fluid.
+                Measurement of the mass and mass flow rate of total well fluid.
               </p>
             </div>
 
             <div className={Styles.featureCard}>
               <p>
-                to measure the mass and mass flow rate of crude oil (net of water).
+                Measurement of the mass and mass flow rate of crude oil,
+                excluding water.
               </p>
             </div>
 
             <div className={Styles.featureCard}>
               <p>
-                to measure volume flow rate of free petroleum gas after separation.
+                Measurement of the volumetric flow rate of free petroleum gas
+                after separation.
               </p>
             </div>
           </div>
         </section>
 
-        {/* TECHNOLOGY */}
+        {/* OPERATING PRINCIPLE */}
 
         <section className={Styles.tech}>
           <div className={Styles.techImage}>
-            <img src={product_1.src} alt="" />
+            <img
+              src={product_1.src}
+              alt="Stationary automated group metering unit"
+            />
           </div>
 
           <div className={Styles.techText}>
-            <h2>Operating principle</h2>
+            <h2>Operating Principle</h2>
+
             <p>
-              The operation of the unit is based on the separation of oil and gas mixure, followed by the measurement of the mass and 
-              mass flow rate of the total well fluid, as well as the volume of free petroleum gas. The obtained data is used for metering of well production.
+              The unit operates by separating the oil and gas mixture,
+              followed by measuring the mass and mass flow rate of total
+              well fluid, as well as the volumetric flow rate of free
+              petroleum gas. The resulting data is used to account for
+              well production.
             </p>
 
+            {/* TECHNICAL QUESTIONNAIRE */}
+
+            <div className={Styles.questionnaireBlock}>
+              <div className={Styles.questionnaireHeader}>
+                <div>
+                  <h3>Technical Questionnaire</h3>
+
+                  <p className={Styles.questionnaireDesc}>
+                    Download the questionnaire to specify your technical
+                    requirements for the equipment.
+                  </p>
+                </div>
+              </div>
+
+              <div className={Styles.questionnaireActions}>
+                {/* OPEN DOCUMENT IN BROWSER */}
+
+                <a
+                  href={officeViewerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={Styles.viewBtn}
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+
+                  Open
+                </a>
+
+                {/* DOWNLOAD DOCX FILE */}
+
+                <a
+                  href={documentUrl}
+                  download="agzu_stationary.docx"
+                  className={Styles.downloadBtn}
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+
+                  Download
+                </a>
+              </div>
+            </div>
+
+            {/* RELATED PRODUCTS */}
+
             <section className={Styles.related}>
-              <h1>See also:</h1>
+              <h2>Related Products</h2>
+
               <div className={Styles.relatedGrid}>
-                <a href="/products/accounting-system/mobile/">Mobile automated group metering skid</a>
+                <a href="/products/accounting-system/mobile/">
+                  Mobile Automated Group Metering Unit
+                </a>
               </div>
             </section>
           </div>
@@ -151,8 +253,13 @@ export const Stationary = () => {
 
         <BackToTop />
 
+        {/* IMAGE PREVIEW */}
+
         {bigPhoto && (
-          <BigPhoto src={bigPhoto} onClose={() => setBigPhoto(null)} />
+          <BigPhoto
+            src={bigPhoto}
+            onClose={() => setBigPhoto(null)}
+          />
         )}
       </div>
     </>

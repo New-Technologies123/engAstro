@@ -10,6 +10,15 @@ export const Mobile = () => {
   const [bigPhoto, setBigPhoto] = useState<string | null>(null);
   const heroImageRef = useRef<HTMLDivElement>(null);
 
+  // URL документа DOCX
+  const documentUrl =
+    "https://eng.tech-new.ru/survey/agzu_mobile.docx";
+
+  // URL для просмотра документа в браузере
+  const officeViewerUrl = `https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(
+    documentUrl
+  )}`;
+
   const onBack = () => {
     window.location.href = "/products/accounting-system";
   };
@@ -165,6 +174,69 @@ export const Mobile = () => {
               by the measurement of the mass and mass flow rate of the total well fluid, as well as 
               the volume of free petroleum gas. The obtained data is used for metering of well production.
             </p>
+
+            {/* TECHNICAL QUESTIONNAIRE */}
+
+            <div className={Styles.questionnaireBlock}>
+              <div className={Styles.questionnaireHeader}>
+                <div>
+                  <h3>Technical Questionnaire</h3>
+
+                  <p className={Styles.questionnaireDesc}>
+                    Download the questionnaire to specify your technical
+                    requirements for the equipment.
+                  </p>
+                </div>
+              </div>
+
+              <div className={Styles.questionnaireActions}>
+                {/* OPEN DOCUMENT IN BROWSER */}
+
+                <a
+                  href={officeViewerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={Styles.viewBtn}
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+
+                  Open
+                </a>
+
+                {/* DOWNLOAD DOCX FILE */}
+
+                <a
+                  href={documentUrl}
+                  download="agzu_mobile.docx"
+                  className={Styles.downloadBtn}
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+
+                  Download
+                </a>
+              </div>
+            </div>
 
             <section className={Styles.related}>
               <h1>See also:</h1>

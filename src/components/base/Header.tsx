@@ -1008,7 +1008,7 @@ export const Header = ({
                 }
               >
                 {lang === 'en'
-                  ? 'IPP “New Technologies”'
+                  ? '"New Technologies" EPE LLC'
                   : 'ООО ИПП «Новые Технологии»'}
               </span>
             </div>
@@ -1092,7 +1092,7 @@ export const Header = ({
               className={Styles.logo}
               aria-label={
                 lang === 'en'
-                  ? 'IPP “New Technologies”'
+                  ? '"New Technologies" EPE LLC'
                   : 'ИПП «Новые Технологии»'
               }
             >
@@ -1100,7 +1100,7 @@ export const Header = ({
                 src={logoEn.src}
                 alt={
                   lang === 'en'
-                    ? 'IPP “New Technologies”'
+                    ? '"New Technologies" EPE LLC'
                     : 'ИПП «Новые Технологии»'
                 }
               />
@@ -1373,7 +1373,7 @@ export const Header = ({
               }
             >
               {lang === 'en'
-                ? 'IPP “New Technologies”'
+                ? '"New Technologies" EPE LLC'
                 : 'ИПП «Новые Технологии»'}
             </span>
           </div>

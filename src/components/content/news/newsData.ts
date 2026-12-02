@@ -11,7 +11,9 @@ import news_10 from '../../../images/news/news_10.webp';
 import news_11 from '../../../images/news/news_11.webp';
 import news_12 from '../../../images/news/news_12.webp';
 import news_13 from '../../../images/news/news_13.webp';
-import news_14 from '../../../images/news/news_14.webp';
+import news_14 from '../../../images/news/news_16.webp';
+import news_15 from '../../../images/news/news_15.webp';
+import news_16 from '../../../images/news/news_17.webp';
 
 export type TPhoto = {
   id: number;
@@ -34,18 +36,17 @@ export const NEWS_DATA: TNewsItem[] = [
     id: 1,
     category: 'Exhibition',
     date: 'September 2026',
-    title: 'Invitation to KIOGE 2026',
+    title: 'Participation in KIOGE 2026',
     description: 'We Invite You to Visit Our Stand at KIOGE 2026 in Kazakhstan',
     photos: [
       { id: 1, src: news_14.src, alt: 'KIOGE 2026' },
+      { id: 2, src: news_15.src, alt: 'KIOGE 2026' },      
+      { id: 3, src: news_16.src, alt: 'KIOGE 2026' },
     ],
     content: [
-      '“New Technologies” EPE LLC will participate in the international Oil & Gas Exhibition KIOGE 2026, which will be held in Almaty from 30 September to 2 October 2026.',
-      'We invite you to visit our stand to discuss solutions for the measurement, accounting, and preparation of well production, including Automated Group Metering Skids, Mobile Metering skids, equipment, and components for oil and gas facilities.',
-      'At the stand, our specialists will present the company’s products, available configuration options, and the technical capabilities of our equipment. We will also introduce our latest development — a trailer-mounted mobile metering unit.',
-      'We will be pleased to discuss your requirements and help select the most suitable solution for your specific project.',
-      'We look forward to welcoming you at: Stand No. 11-258/1, Pavilion No. 11 Atakent Exhibition Centre 42 Timiryazev Street, Almaty',
-      'Get your free ticket on the KIOGE website using promo code OILTJJ4NMX.',      
+      'New Technologies LLC participated in the KIOGE 2026 oil and gas exhibition, held from 30 September to 2 October in Almaty. Our team held negotiations with representatives of major oil and gas producers, discussed customer requirements and received technical questionnaires to develop tailored engineering solutions.',
+      'Particular interest was shown in custom Automated Group Metering Skid solutions, equipment for measuring production from low-flow-rate wells and individual wells, and our new trailer-mounted mobile metering skid. Equipment manufactured at our facility in Bashkortostan supports well production measurement at oilfields in Kazakhstan. Visitors also highlighted our Automated Group Metering Skid components, already familiar to customers in Kazakhstan: well selector valves, hydraulic drives, gas damper valves and flow regulators.',
+      'KIOGE 2026 provided a platform for strengthening partnerships and discussing new projects. We thank the visitors to our stand, as well as the exhibition organisers, for their support!',      
     ]
   },
   {
