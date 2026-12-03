@@ -1,315 +1,581 @@
-import { Layout } from '../../layout/Layout';
-import { Card } from '../../ui/card/Card';
-import { useEffect, useState, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+import Styles from './scroll.module.scss';
+
+import { BackToTop } from '../../ui/back-to-top/BackToTop';
 import { AccountingSystem } from './AccountingSystem';
 import { Accessories } from './Accessories';
 import { MeasuringSystem } from './MeasuringSystem';
 import { PreparationSystems } from './PreparationSystems';
 import { PumpingStations } from './PumpingStations';
 
+import {
+  ProductCategoryCard,
+  type ProductCategory,
+  type ProductId,
+} from '../../ui/product-category-card/ProductCategoryCard';
+
 import product_1 from '../../../images/products/product_1.webp';
 import product_2 from '../../../images/products/product_2.0.webp';
 import product_3 from '../../../images/products/product_3.webp';
 import product_4 from '../../../images/products/product_4.webp';
 import product_5 from '../../../images/products/product_5.webp';
-import { BackToTop } from '../../ui/back-to-top/BackToTop'
-import styles from './scroll.module.scss';
 
-type TProducts = | 'accounting-system' | 'accessories' | 'measuring-system' | 'preparation-systems' | 'pumping-stations';
+const products: ProductCategory[] = [
+  {
+    id: 'accounting-system',
+    number: '01',
+    label: 'Metering and measurement',
+    title: 'Automatic group metering units',
+    description:
+      'Stationary and mobile units for measuring well production.',
+    image: product_1.src,
+    tag: 'automatic group metering units',
+  },
+  {
+    id: 'accessories',
+    number: '02',
+    label: 'Components',
+    title: 'Components for automatic group metering units',
+    description:
+      'Flow meters, well selectors, valves and other components for metering units.',
+    image: product_2.src,
+    tag: 'automatic group metering units',
+  },
+  {
+    id: 'measuring-system',
+    number: '03',
+    label: 'Metering systems',
+    title: 'Hydrocarbon and well fluid metering systems',
+    description:
+      'Solutions for measuring the quantity and quality of oil, gas and water.',
+    image: product_3.src,
+    tag: 'Measurement',
+  },
+  {
+    id: 'preparation-systems',
+    number: '04',
+    label: 'Treatment',
+    title: 'Oil, gas and water treatment systems',
+    description:
+      'Equipment for treatment, cleaning and chemical dosing at oilfield facilities.',
+    image: product_4.src,
+    tag: 'Treatment',
+  },
+  {
+    id: 'pumping-stations',
+    number: '05',
+    label: 'Pumping',
+    title: 'Transfer pumping stations',
+    description:
+      'Packaged stations for transferring oil, petroleum products and water.',
+    image: product_5.src,
+    tag: 'Pumping',
+  },
+];
 
-const pathnameToProduct = (pathname: string): TProducts | null => {
-  const parts = pathname.split('/').filter(Boolean);
-
-  if (parts.length === 2 && parts[0] === 'products') {
-    return parts[1] as TProducts;
-  }
-
-  return null;
-};
-
-// Ключи для хранения данных в sessionStorage
-const SCROLL_POSITION_KEY = 'products_scroll_position';
 const SELECTED_CARD_KEY = 'products_selected_card';
 const FROM_PRODUCT_KEY = 'from_product_page';
 
-export const Products = () => {
-  const [currentPage, setCurrentPage] = useState<TProducts | null>(null);
-  const [currentCardIndex, setCurrentCardIndex] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
-  
-  const trackRef = useRef<HTMLDivElement>(null);
-  const prevBtnRef = useRef<HTMLButtonElement>(null);
-  const nextBtnRef = useRef<HTMLButtonElement>(null);
-  const [isInitialized, setIsInitialized] = useState(false);
+function categoryFromPath(pathname: string): ProductId | null {
+  const match = pathname.match(
+    /^\/products\/(accounting-system|accessories|measuring-system|preparation-systems|pumping-stations)\/?$/
+  );
 
-  // Проверка мобильного устройства
+  return match ? (match[1] as ProductId) : null;
+}
+
+function currentCategory(): ProductId | null {
+  return typeof window === 'undefined'
+    ? null
+    : categoryFromPath(window.location.pathname);
+}
+
+const ArrowUpRight = () => (
+  <svg
+    aria-hidden="true"
+    focusable="false"
+    width="20"
+    height="20"
+    viewBox="0 0 20 20"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    style={{ flexShrink: 0 }}
+  >
+    <path d="M5 15 15 5M6 5h9v9" />
+  </svg>
+);
+
+const CarouselArrow = ({ direction }: { direction: 'left' | 'right' }) => (
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+    <path
+      d={direction === 'left' ? 'M19 12H5m6-6-6 6 6 6' : 'M4 12h15m-6-6 6 6-6 6'}
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+export const Products = () => {
+  const [category, setCategory] = useState<ProductId | null>(
+    currentCategory
+  );
+
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const programmaticIndexRef = useRef<number | null>(null);
+  const releaseTimerRef = useRef<number | null>(null);
+
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 720);
+    const onLocationChange = () => {
+      setCategory(currentCategory());
     };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+
+    window.addEventListener('popstate', onLocationChange);
+
+    return () => {
+      window.removeEventListener('popstate', onLocationChange);
+    };
   }, []);
 
-  const goTo = (path: string, cardIndex?: number) => {
-    if (cardIndex !== undefined) {
-      sessionStorage.setItem(SELECTED_CARD_KEY, String(cardIndex));
-      sessionStorage.setItem(FROM_PRODUCT_KEY, 'true');
-    }
-    if (trackRef.current) {
-      sessionStorage.setItem(SCROLL_POSITION_KEY, String(trackRef.current.scrollLeft));
-    }
-    window.history.pushState({}, '', path);
-    setCurrentPage(pathnameToProduct(path));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const handleCarouselScroll = useCallback(() => {
+    const track = trackRef.current;
+
+    if (!track) return;
+    if (programmaticIndexRef.current !== null) return;
+
+    const targetLeft =
+      track.getBoundingClientRect().left +
+      parseFloat(getComputedStyle(track).paddingLeft);
+
+    const cards = track.querySelectorAll<HTMLElement>(
+      '[data-product-card]'
+    );
+
+    let closestIndex = 0;
+    let closestDistance = Infinity;
+
+    cards.forEach((card, index) => {
+      const distance = Math.abs(
+        card.getBoundingClientRect().left - targetLeft
+      );
+
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    setActiveIndex(closestIndex);
+  }, []);
+
+  const scrollToCard = useCallback(
+    (index: number, behavior: ScrollBehavior = 'smooth') => {
+      const track = trackRef.current;
+      const card = track?.querySelector<HTMLElement>(
+        `[data-product-card="${index}"]`
+      );
+
+      if (!track || !card) return;
+
+      const left =
+        card.getBoundingClientRect().left -
+        track.getBoundingClientRect().left +
+        track.scrollLeft -
+        parseFloat(getComputedStyle(track).paddingLeft);
+
+      programmaticIndexRef.current = index;
+      setActiveIndex(index);
+
+      if (releaseTimerRef.current !== null) {
+        window.clearTimeout(releaseTimerRef.current);
+      }
+
+      releaseTimerRef.current = window.setTimeout(() => {
+        programmaticIndexRef.current = null;
+        releaseTimerRef.current = null;
+        handleCarouselScroll();
+      }, 2000);
+
+      track.scrollTo({
+        left,
+        behavior:
+          behavior === 'smooth' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto'
+            : behavior,
+      });
+    },
+    [handleCarouselScroll]
+  );
 
   useEffect(() => {
     const track = trackRef.current;
-    const cards = track?.querySelectorAll('.card');
-    const prevBtn = prevBtnRef.current;
-    const nextBtn = nextBtnRef.current;
+    if (!track) return;
 
-    if (!track || !cards?.length || !prevBtn || !nextBtn) return;
+    let frame = 0;
 
-    let current = 0;
-
-    const updateArrows = () => {
-      if (current <= 0) {
-        prevBtn.classList.remove('visible');
-        prevBtn.style.visibility = 'hidden';
-      } else {
-        prevBtn.classList.add('visible');
-        prevBtn.style.visibility = 'visible';
+    const releaseProgrammaticScroll = () => {
+      if (releaseTimerRef.current !== null) {
+        window.clearTimeout(releaseTimerRef.current);
+        releaseTimerRef.current = null;
       }
-      
-      if (current >= cards.length - 1) {
-        nextBtn.classList.remove('visible');
-        nextBtn.style.visibility = 'hidden';
-      } else {
-        nextBtn.classList.add('visible');
-        nextBtn.style.visibility = 'visible';
-      }
+      if (programmaticIndexRef.current === null) return;
+      programmaticIndexRef.current = null;
+      handleCarouselScroll();
     };
 
-    const updateDots = (index: number) => {
-      setCurrentCardIndex(index);
-    };
-
-    const cardStep = () => {
-      return cards.length > 1
-        ? (cards[1] as HTMLElement).offsetLeft - (cards[0] as HTMLElement).offsetLeft
-        : (cards[0] as HTMLElement).offsetWidth;
-    };
-
-    const goToCard = (index: number, smooth: boolean = true) => {
-      current = Math.max(0, Math.min(cards.length - 1, index));
-      const card = cards[current] as HTMLElement;
-      const left = card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
-      track.scrollTo({ left, behavior: smooth ? 'smooth' : 'auto' });
-      updateArrows();
-      updateDots(current);
-    };
-
-    const handleScroll = () => {
-      const step = cardStep();
-      if (step > 0) {
-        current = Math.round(track.scrollLeft / step);
-        current = Math.max(0, Math.min(cards.length - 1, current));
-        updateArrows();
-        updateDots(current);
-      }
-    };
-
-    const getTargetCardIndex = (): number => {
-      const fromProduct = sessionStorage.getItem(FROM_PRODUCT_KEY);
-      
-      if (fromProduct === 'true') {
-        const savedCardIndex = sessionStorage.getItem(SELECTED_CARD_KEY);
-        sessionStorage.removeItem(FROM_PRODUCT_KEY);
-        sessionStorage.removeItem(SELECTED_CARD_KEY);
-        sessionStorage.removeItem(SCROLL_POSITION_KEY);
-        
-        if (savedCardIndex !== null) {
-          const index = parseInt(savedCardIndex, 10);
-          if (!isNaN(index) && index >= 0 && index < cards.length) {
-            return index;
-          }
+    const onScroll = () => {
+      window.cancelAnimationFrame(frame);
+      if (programmaticIndexRef.current !== null) {
+        if (releaseTimerRef.current !== null) {
+          window.clearTimeout(releaseTimerRef.current);
         }
-        return 0;
+        releaseTimerRef.current = window.setTimeout(
+          releaseProgrammaticScroll,
+          260
+        );
+        return;
       }
-
-      sessionStorage.removeItem(SELECTED_CARD_KEY);
-      sessionStorage.removeItem(SCROLL_POSITION_KEY);
-      return 0;
+      frame = window.requestAnimationFrame(handleCarouselScroll);
     };
 
-    const targetIndex = getTargetCardIndex();
-    goToCard(targetIndex, false);
-
-    setIsInitialized(true);
-
-    // Сохраняем ссылки на обработчики для правильного удаления
-    const handleNextClick = () => {
-      goToCard(current + 1);
-      setTimeout(() => {
-        if (trackRef.current) {
-          sessionStorage.setItem(SCROLL_POSITION_KEY, String(trackRef.current.scrollLeft));
-        }
-      }, 100);
-    };
-    
-    const handlePrevClick = () => {
-      goToCard(current - 1);
-      setTimeout(() => {
-        if (trackRef.current) {
-          sessionStorage.setItem(SCROLL_POSITION_KEY, String(trackRef.current.scrollLeft));
-        }
-      }, 100);
-    };
-
-    const handleScrollEvent = () => {
-      handleScroll();
-      if (trackRef.current) {
-        sessionStorage.setItem(SCROLL_POSITION_KEY, String(trackRef.current.scrollLeft));
-      }
-    };
-
-    nextBtn.addEventListener('click', handleNextClick);
-    prevBtn.addEventListener('click', handlePrevClick);
-    track.addEventListener('scroll', handleScrollEvent, { passive: true });
+    track.addEventListener('scroll', onScroll, { passive: true });
+    track.addEventListener('scrollend', releaseProgrammaticScroll);
+    window.addEventListener('resize', handleCarouselScroll);
+    handleCarouselScroll();
 
     return () => {
-      nextBtn.removeEventListener('click', handleNextClick);
-      prevBtn.removeEventListener('click', handlePrevClick);
-      track.removeEventListener('scroll', handleScrollEvent);
+      window.cancelAnimationFrame(frame);
+      if (releaseTimerRef.current !== null) {
+        window.clearTimeout(releaseTimerRef.current);
+        releaseTimerRef.current = null;
+      }
+      programmaticIndexRef.current = null;
+      track.removeEventListener('scroll', onScroll);
+      track.removeEventListener('scrollend', releaseProgrammaticScroll);
+      window.removeEventListener('resize', handleCarouselScroll);
     };
-  }, []);
+  }, [category, handleCarouselScroll]);
 
   useEffect(() => {
-    const sync = () => setCurrentPage(pathnameToProduct(window.location.pathname));
-    sync();
-    window.addEventListener('popstate', sync);
-    return () => window.removeEventListener('popstate', sync);
-  }, []);
+    if (
+      category !== null ||
+      sessionStorage.getItem(FROM_PRODUCT_KEY) !== 'true'
+    ) {
+      return;
+    }
 
-  if (currentPage === 'accounting-system') {
-    return <AccountingSystem/>;
+    const savedIndex = Number(
+      sessionStorage.getItem(SELECTED_CARD_KEY)
+    );
+
+    sessionStorage.removeItem(FROM_PRODUCT_KEY);
+    sessionStorage.removeItem(SELECTED_CARD_KEY);
+
+    if (
+      !Number.isInteger(savedIndex) ||
+      savedIndex < 0 ||
+      savedIndex >= products.length
+    ) {
+      return;
+    }
+
+    const frame = requestAnimationFrame(() => {
+      scrollToCard(savedIndex, 'auto');
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [category, scrollToCard]);
+
+  if (category === 'accounting-system') {
+    return <AccountingSystem />;
   }
 
-  if (currentPage === 'accessories') {
-    return <Accessories/>;
+  if (category === 'accessories') {
+    return <Accessories />;
   }
 
-  if (currentPage === 'measuring-system') {
-    return <MeasuringSystem/>;
+  if (category === 'measuring-system') {
+    return <MeasuringSystem />;
   }
 
-  if (currentPage === 'preparation-systems') {
-    return <PreparationSystems/>;
+  if (category === 'preparation-systems') {
+    return <PreparationSystems />;
   }
 
-  if (currentPage === 'pumping-stations') {
-    return <PumpingStations/>;
+  if (category === 'pumping-stations') {
+    return <PumpingStations />;
   }
 
   return (
-    <Layout title="Products" 
-      description="The quality of products provided by «New Technologies» Engineering and Production Enterprise LLC complies with all 
-      safety and quality standards, confirmed by the relevant Russian and Eurasian Economic Union (EAEU) certificates. The company 
-      has certificates of conformity to the international standards, quality management systems, environmental management systems and 
-      occupational health and safety management systems: ISO 9001:2015, ISO 14001:2016, ISO 45001-2018, ISO 29001:2020.">
-      <>
-        <div className={styles.productsWrapper}>
-          <div className={styles.cardsTrack} ref={trackRef}>
-            <div className="card">
-              <Card
-                imgSrc={product_1.src} 
-                title="Automated group metering unit"
-                onClick={() => goTo('/products/accounting-system', 0)}
-              />
-            </div>
-            <div className="card">
-              <Card
-                imgSrc={product_2.src} 
-                title="Components for automated group metering system"
-                onClick={() => goTo('/products/accessories', 1)}
-              />
-            </div>
-            <div className="card">
-              <Card
-                imgSrc={product_3.src} 
-                title="Hydrocarbons and formation fluid metering systems"
-                onClick={() => goTo('/products/measuring-system', 2)}
-              />
-            </div>
-            <div className="card">
-              <Card
-                imgSrc={product_4.src} 
-                title="Oil, gas and water treatment systems"
-                onClick={() => goTo('/products/preparation-systems', 3)}
-              />
-            </div>
-            <div className="card">
-              <Card
-                imgSrc={product_5.src} 
-                title="Oil, water and petroleum products pumping stations"
-                onClick={() => goTo('/products/pumping-stations', 4)}
-              />
+    <main className={Styles.products}>
+      {/* HERO */}
+
+      <section
+        className={Styles.hero}
+        aria-labelledby="products-title"
+      >
+        <div className={Styles.heroGrid} />
+
+        <div className={Styles.heroContent}>
+          <div className={Styles.heroTopline}>
+            <span className={Styles.eyebrow}>
+              Products · In-house manufacturing
+            </span>
+          </div>
+
+          <div className={Styles.heroMain}>
+            <div className={Styles.heroCopy}>
+              <h1 id="products-title">
+                Equipment for the
+                <span> oil and gas industry</span>
+              </h1>
+
+              <p>
+                We design and manufacture equipment for hydrocarbon production, measurement, treatment and transportation.
+              </p>
+
+              <div className={Styles.heroActions}>
+                <a
+                  className={Styles.primaryLink}
+                  href="#catalog"
+                >
+                  <span>View equipment</span>
+                  <ArrowUpRight />
+                </a>
+
+                <a
+                  className={Styles.secondaryLink}
+                  href="/contact/"
+                >
+                  <span>Discuss your requirements</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
           </div>
-          
-          <div className={styles.mobileNav}>
-            <button 
-              className={`${styles.prevBtn}`} 
-              ref={prevBtnRef}
-              aria-label="Предыдущий продукт"
+
+          <div className={Styles.heroBottom}>
+            <div className={Styles.heroFacts}>
+              <div className={Styles.heroFact}>
+                <strong>05</strong>
+                <span>product categories</span>
+              </div>
+
+              <div className={Styles.heroFact}>
+                <strong>2005</strong>
+                <span>year established</span>
+              </div>
+
+              <div className={Styles.heroFact}>
+                <strong>Ufa</strong>
+                <span>in-house manufacturing</span>
+              </div>
+            </div>
+
+            <div className={Styles.heroMeta}>
+              <span>OIL</span>
+              <span>GAS</span>
+              <span>WATER</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CATALOG */}
+
+      <section
+        className={Styles.catalog}
+        id="catalog"
+        aria-labelledby="catalog-title"
+      >
+        <div className={Styles.sectionHeading}>
+          <div className={Styles.sectionTitle}>
+            <span className={Styles.eyebrow}>
+              01 / Product categories
+            </span>
+
+            <h2 id="catalog-title">
+              Equipment for
+              <span> oilfield operations</span>
+            </h2>
+          </div>
+
+          <div className={Styles.sectionIntro}>
+            <span className={Styles.sectionLine} />
+
+            <p>
+              Choose a category to view equipment, specifications and available technical documentation.
+            </p>
+          </div>
+        </div>
+
+        <div
+          ref={trackRef}
+          className={Styles.productsGrid}
+          role="region"
+          aria-label="Product categories"
+          tabIndex={0}
+        >
+          {products.map((product, index) => (
+            <ProductCategoryCard
+              key={product.id}
+              product={product}
+              index={index}
+              onSelect={(selectedIndex) => {
+                sessionStorage.setItem(
+                  SELECTED_CARD_KEY,
+                  String(selectedIndex)
+                );
+
+                sessionStorage.setItem(FROM_PRODUCT_KEY, 'true');
+              }}
+            />
+          ))}
+        </div>
+
+        <div className={Styles.catalogFooter}>
+          <div
+            className={Styles.carouselDots}
+            role="group"
+            aria-label="Choose a product category"
+          >
+            {products.map((product, index) => (
+              <button
+                key={product.id}
+                type="button"
+                aria-label={`Show category ${index + 1}: ${product.label}`}
+                aria-current={
+                  activeIndex === index ? 'true' : undefined
+                }
+                onClick={() => scrollToCard(index)}
+              />
+            ))}
+          </div>
+
+          <div className={Styles.carouselNavigation}>
+            <button
+              type="button"
+              aria-label="Previous category"
+              onClick={() =>
+                scrollToCard(activeIndex === 0 ? products.length - 1 : activeIndex - 1)
+              }
             >
-              ←
+              <CarouselArrow direction="left" />
             </button>
-            <button 
-              className={`${styles.nextBtn}`} 
-              ref={nextBtnRef}
-              aria-label="Следующий продукт"
+
+            <button
+              type="button"
+              aria-label="Next category"
+              onClick={() =>
+                scrollToCard(activeIndex === products.length - 1 ? 0 : activeIndex + 1)
+              }
             >
-              →
+              <CarouselArrow direction="right" />
             </button>
           </div>
 
-          {/* Индикаторы пагинации (только на мобильных) */}
-          {isMobile && (
-            <div className={styles.paginationDots} role="tablist" aria-label="Навигация по продуктам">
-              {Array.from({ length: 5 }).map((_, index) => {
-                const cards = trackRef.current?.querySelectorAll('.card');
-                const total = cards?.length || 5;
-                if (index >= total) return null;
-                
-                return (
-                  <button
-                    key={index}
-                    className={`${styles.dot} ${currentCardIndex === index ? styles.active : ''}`}
-                    onClick={() => {
-                      const track = trackRef.current;
-                      const cards = track?.querySelectorAll('.card');
-                      if (!track || !cards) return;
-                      
-                      const card = cards[index] as HTMLElement;
-                      const left = card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
-                      track.scrollTo({ left, behavior: 'smooth' });
-                      setCurrentCardIndex(index);
-                    }}
-                    role="tab"
-                    aria-selected={currentCardIndex === index}
-                    aria-label={`Перейти к продукту ${index + 1}`}
-                  />
-                );
-              })}
-            </div>
-          )}
+          <span className={Styles.carouselHint}>Swipe to browse the cards</span>
         </div>
-      </>
+      </section>
+
+      {/* PROCESS */}
+
+      <section
+        className={Styles.approach}
+        aria-labelledby="approach-title"
+      >
+        <div className={Styles.approachHeading}>
+          <span className={Styles.eyebrow}>
+            02 / How we work
+          </span>
+
+          <h2 id="approach-title">
+            From site parameters
+            <span> to a complete solution</span>
+          </h2>
+
+          <p>
+            We select the equipment configuration to suit the operating conditions and technical requirements of the project.
+          </p>
+        </div>
+
+        <div className={Styles.approachSteps}>
+          <div className={Styles.approachStep}>
+            <span className={Styles.stepNumber}>01</span>
+
+            <div>
+              <strong>Requirements analysis</strong>
+
+              <p>
+                We review site parameters and equipment requirements.
+              </p>
+            </div>
+
+          </div>
+
+          <div className={Styles.approachStep}>
+            <span className={Styles.stepNumber}>02</span>
+
+            <div>
+              <strong>Engineering</strong>
+
+              <p>
+                We define the equipment and configuration of the technical solution.
+              </p>
+            </div>
+
+          </div>
+
+          <div className={Styles.approachStep}>
+            <span className={Styles.stepNumber}>03</span>
+
+            <div>
+              <strong>Manufacturing and delivery</strong>
+
+              <p>
+                We manufacture the equipment and prepare it for shipment.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* CTA — WITHOUT THE NT MARK */}
+
+      <section
+        className={Styles.projectCta}
+        aria-labelledby="project-title"
+      >
+        <div className={Styles.ctaContent}>
+          <span className={Styles.eyebrow}>
+            03 / Project requirements
+          </span>
+
+          <h2 id="project-title">
+            Discuss equipment for your project
+          </h2>
+
+          <p>
+            Describe the operating conditions and our specialists will help you select a solution.
+          </p>
+        </div>
+
+        <a href="/contact/">
+          <span>Contact us</span>
+          <ArrowUpRight />
+        </a>
+      </section>
+
       <BackToTop />
-    </Layout>
+    </main>
   );
 };

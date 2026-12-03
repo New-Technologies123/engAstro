@@ -1,137 +1,248 @@
-// preparation-systems.tsx
-import { useState } from 'react';
-import { Card } from '../../ui/card/Card';
-import { LayoutBack } from '../../layout/LayoutBack';
+import { ArrowUpRight, CategoryCarouselControls, useCategoryCarousel } from '../../ui/carousel/CategoryCarousel';
+
 import Styles from './accounting.module.scss';
-
-import product_4_1 from '../../../images/products/product_4.webp';
-import product_4_2 from '../../../images/products/product_4_2.webp';
-import product_4_3 from '../../../images/products/product_4_3.webp';
-import product_4_4 from '../../../images/products/product_4_4.webp';
 import { BackToTop } from '../../ui/back-to-top/BackToTop';
+import { EquipmentCard } from '../../ui/equipment-card/EquipmentCard';
 
-type TPreparation = 'launch' | 'block' | 'cleaning' | 'dosing';
+import launchImage from '../../../images/products/product_4.webp';
+import blockImage from '../../../images/products/product_4_2.webp';
+import cleaningImage from '../../../images/products/product_4_3.webp';
+import dosingImage from '../../../images/products/product_4_4.webp';
+
+const systems = [
+  {
+    id: 'launch',
+    number: '01',
+    label: 'Pipeline cleaning',
+    title:
+      'Pipeline pig launcher and receiver (UZPZ, UZPP)',
+    description:
+      'Launching and receiving pipeline cleaning and inspection tools.',
+    image: launchImage.src,
+    href: '/products/preparation-systems/launch/',
+  },
+  {
+    id: 'block',
+    number: '02',
+    label: 'Flow distribution',
+    title: 'Manifold skid (BG)',
+    description:
+      'Distributing and controlling process fluid flows at the site.',
+    image: blockImage.src,
+    href: '/products/preparation-systems/block/',
+  },
+  {
+    id: 'cleaning',
+    number: '03',
+    label: 'Tubing cleaning',
+    title: 'Tubing string cleaning device (UOK-NKT)',
+    description:
+      'Cleaning tubing strings during equipment operation.',
+    image: cleaningImage.src,
+    href: '/products/preparation-systems/cleaning/',
+  },
+  {
+    id: 'dosing',
+    number: '04',
+    label: 'Chemical dosing',
+    title: 'Chemical injection skid (BDR)',
+    description:
+      'Controlled injection of chemicals into the process.',
+    image: dosingImage.src,
+    href: '/products/preparation-systems/dosing/',
+  },
+] as const;
 
 export const PreparationSystems = () => {
-  const [activeTab, setActiveTab] = useState<'info' | 'specs'>('info');
-
-  const cardTitle: Record<TPreparation, string> = {
-    launch: 'Launcher and Receiver for Pipeline Cleaning and Diagnostic Tools (L/R-PIG)',
-    block: 'Manifold Block (MB)',
-    cleaning: 'Tubing String Cleaning Device (TSCD)',
-    dosing: 'Chemical Reagent Dosing Unit (CRDU)',
-  };
-
-  const goToPreparation = (item: TPreparation) => {
-    window.location.href = `/products/preparation-systems/${item}`;
-  };
-
-  const onBackProducts = () => {
-    window.location.href = '/products';
-  };
+  const { trackRef, activeIndex, scrollToCard } = useCategoryCarousel(systems.length);
 
   return (
-    <LayoutBack onBack={onBackProducts} title="Oil, Gas and Water Treatment Systems">
-      <div className={Styles.container}>
-        <div className={Styles.textColumn}>
+    <div className={Styles.page}>
+      <main>
+        <section
+          className={Styles.hero}
+          aria-labelledby="preparation-title"
+        >
+          <div
+            className={Styles.heroPattern}
+            aria-hidden="true"
+          />
 
-          <div className={Styles.contentWrapper}>
-            <div className={Styles.fadeIn}>
-              <p>
-                Deposits, corrosion, and uneven reagent dosing reduce the efficiency of hydrocarbon treatment. 
-                Our solutions — launchers and receivers for cleaning tools (L/R-PIG), manifold blocks, 
-                tubing string cleaners, and dosing units — help maintain equipment cleanliness and process stability.
-              </p>
+          <div className={Styles.container}>
+            <nav
+              className={Styles.breadcrumbs}
+              aria-label="Breadcrumbs"
+            >
+              <a href="/products/">Products</a>
 
-              <div className={Styles.featureGrid}>
-                <div className={Styles.featureItem}>
-                  <div className={Styles.iconWrapper}>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" strokeWidth="2">
-                      <path d="M3 12h4l2-3 3 3 3-3 2 3 4-3"/>
-                      <path d="M3 8h4l2-3 3 3 3-3 2 3 4-3"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <h4>Equipment Cleaning</h4>
-                    <p>Removal of deposits and corrosion from pipelines and tubing strings</p>
-                  </div>
-                </div>
-                <div className={Styles.featureItem}>
-                  <div className={Styles.iconWrapper}>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" strokeWidth="2">
-                      <circle cx="12" cy="12" r="10"/>
-                      <path d="M8 12h8"/>
-                      <path d="M12 8v8"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <h4>Reagent Dosing</h4>
-                    <p>Precise chemical reagent injection for process stabilization</p>
-                  </div>
-                </div>
-                <div className={Styles.featureItem}>
-                  <div className={Styles.iconWrapper}>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" strokeWidth="2">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                      <circle cx="12" cy="10" r="3"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <h4>Application Area</h4>
-                    <p>Oilfield pipelines, cluster sites, oil treatment plants</p>
-                  </div>
-                </div>
-                <div className={Styles.featureItem}>
-                  <div className={Styles.iconWrapper}>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" strokeWidth="2">
-                      <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                      <path d="M2 17l10 5 10-5"/>
-                      <path d="M2 12l10 5 10-5"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <h4>Diagnostics</h4>
-                    <p>Pipeline condition monitoring and timely problem detection</p>
-                  </div>
-                </div>
-              </div>
-              <p style={{ marginTop: '16px' }}>
-                Choose comprehensive solutions for oilfield equipment protection — ensure reliability and 
-                profitability of your production!
-              </p>
+              <span aria-hidden="true">/</span>
+
+              <span aria-current="page">
+                Oil, gas and water treatment
+              </span>
+            </nav>
+
+            <h1 id="preparation-title">
+              Treatment systems{' '}
+              <em>for oil, gas and water</em>
+            </h1>
+
+            <p className={Styles.heroDescription}>
+              Equipment for process piping, cleaning and chemical dosing at oil and gas facilities.
+            </p>
+
+            <div className={Styles.heroActions}>
+              <a
+                className={Styles.primaryButton}
+                href="#equipment"
+              >
+                View equipment{' '}
+                <ArrowUpRight />
+              </a>
+
+              <a
+                className={Styles.secondaryButton}
+                href="/contact/"
+              >
+                Discuss your requirements{' '}
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div className={Styles.heroFacts}>
+              <span>
+                <strong>4</strong> product categories
+              </span>
+
+              <span>
+                Cleaning · piping · dosing
+              </span>
+
+              <span>Manufactured in Ufa</span>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className={Styles.cardsColumn}>
-          <div className={Styles.cardsRow}>
-            <Card
-              imgSrc={product_4_1.src}
-              title={cardTitle.launch}
-              onClick={() => goToPreparation('launch')}
-            />
-            <Card
-              imgSrc={product_4_2.src}
-              title={cardTitle.block}
-              onClick={() => goToPreparation('block')}
+        <section
+          className={Styles.collection}
+          id="equipment"
+          aria-labelledby="equipment-title"
+        >
+          <div className={Styles.container}>
+            <div className={Styles.sectionHeading}>
+              <div>
+                <span className={Styles.eyebrow}>
+                  01 / Equipment
+                </span>
+
+                <h2 id="equipment-title">
+                  Choose a treatment solution
+                </h2>
+              </div>
+
+              <p>
+                Select a product to view its purpose and technical documentation.
+              </p>
+            </div>
+
+            <div
+              ref={trackRef}
+              className={`${Styles.cards} ${Styles.cardsFour}`}
+              role="region"
+              aria-label="Treatment equipment"
+              tabIndex={0}
+            >
+              {systems.map((system) => (
+                <EquipmentCard
+                  key={system.id}
+                  item={system}
+                />
+              ))}
+            </div>
+
+            <CategoryCarouselControls
+              labels={systems.map((item) => item.label)}
+              activeIndex={activeIndex}
+              onSelect={scrollToCard}
             />
           </div>
-          <div className={Styles.cardsRow}>
-            <Card
-              imgSrc={product_4_3.src}
-              title={cardTitle.cleaning}
-              onClick={() => goToPreparation('cleaning')}
-            />
-            <Card
-              imgSrc={product_4_4.src}
-              title={cardTitle.dosing}
-              onClick={() => goToPreparation('dosing')}
-            />
+        </section>
+
+        <section
+          className={Styles.details}
+          aria-labelledby="details-title"
+        >
+          <div className={Styles.container}>
+            <div className={Styles.detailsIntro}>
+              <span className={Styles.eyebrow}>
+                02 / Applications
+              </span>
+
+              <h2 id="details-title">
+                Equipment to suit your process layout
+              </h2>
+
+              <p>
+                The system configuration is determined by the production task, process fluid and operating conditions at the site.
+              </p>
+            </div>
+
+            <div className={Styles.detailsList}>
+              <div>
+                <span>01</span>
+                <strong>Cleaning</strong>
+                <p>
+                  Equipment for pipelines and tubing strings.
+                </p>
+              </div>
+
+              <div>
+                <span>02</span>
+                <strong>Distribution</strong>
+                <p>
+                  Skids for controlling process fluid flows.
+                </p>
+              </div>
+
+              <div>
+                <span>03</span>
+                <strong>Chemical dosing</strong>
+                <p>
+                  Chemical injection into a specified process.
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
+        </section>
+
+        <section
+          className={Styles.contactCta}
+          aria-labelledby="contact-title"
+        >
+          <div className={Styles.container}>
+            <div>
+              <span className={Styles.eyebrow}>
+                Configuration for your site
+              </span>
+
+              <h2 id="contact-title">
+                Need treatment equipment?
+              </h2>
+
+              <p>
+                Describe your process requirements so we can discuss the equipment and configuration.
+              </p>
+            </div>
+
+            <a href="/contact/">
+              Discuss your project{' '}
+              <ArrowUpRight />
+            </a>
+          </div>
+        </section>
+      </main>
 
       <BackToTop />
-    </LayoutBack>
+    </div>
   );
 };

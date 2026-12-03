@@ -54,7 +54,7 @@ export const BackToTop = () => {
       ref={btnRef}
       onClick={scrollToTop}
       className={`${Styles.backToTop} ${visible ? Styles.visible : ""}`}
-      aria-label="Наверх"
+      aria-label="Back to top"
     >
       <img src={up.src} alt="" className={Styles.icon} />
     </button>

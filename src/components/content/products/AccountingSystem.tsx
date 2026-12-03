@@ -1,102 +1,227 @@
-// accounting.tsx
-import { LayoutBack } from '../../layout/LayoutBack';
-import { Card } from '../../ui/card/Card';
-import Styles from './accounting.module.scss';
-import product_1_1 from '../../../images/products/product_1.webp';
-import product_1_2 from '../../../images/products/product_1_2.webp';
-import { BackToTop } from '../../ui/back-to-top/BackToTop';
-import { useState } from 'react';
+import { ArrowUpRight, CategoryCarouselControls, useCategoryCarousel } from '../../ui/carousel/CategoryCarousel';
 
-type TAccounting = 'stationary' | 'mobile' | 'calculator';
+import Styles from './accounting.module.scss';
+import { BackToTop } from '../../ui/back-to-top/BackToTop';
+import { EquipmentCard } from '../../ui/equipment-card/EquipmentCard';
+
+import stationaryImage from '../../../images/products/product_1.webp';
+import mobileImage from '../../../images/products/product_1_2.webp';
+
+const models = [
+  {
+    id: 'stationary',
+    number: '01',
+    label: 'Stationary configuration',
+    title: 'Sputnik — Massomer NT.1 Automatic Group Metering Unit',
+    description:
+      'For continuous operation at well pads and oil production facilities.',
+    features: ['Permanent installation', 'Well production metering'],
+    image: stationaryImage.src,
+    href: '/products/accounting-system/stationary/',
+  },
+  {
+    id: 'mobile',
+    number: '02',
+    label: 'Mobile configuration',
+    title: 'Sputnik — Massomer NT.1 Automatic Group Metering Unit',
+    description:
+      'For temporary deployment and rapid relocation between sites.',
+    features: ['Temporary deployment', 'Relocation between sites'],
+    image: mobileImage.src,
+    href: '/products/accounting-system/mobile/',
+  },
+] as const;
 
 export const AccountingSystem = () => {
-  const title = 'Automated group metering unit';
-  // const [activeTab, setActiveTab] = useState<'info' | 'specs'>('info');
-
-  const cardTitle: Record<TAccounting, string> = {
-    stationary: 'AGMU "Sputnik — Mass Meter NT.1" (Stationary)',
-    mobile: 'AGMU "Sputnik — Mass Meter NT.1" (Mobile)',
-    calculator: 'Calculator',
-  };
-
-  const goToAccounting = (item: TAccounting) => {
-    window.location.href = `/products/accounting-system/${item}`;
-  };
-
-  const onBackProducts = () => {
-    window.location.href = '/products';
-  };
+  const { trackRef, activeIndex, scrollToCard } = useCategoryCarousel(models.length);
 
   return (
-    <LayoutBack onBack={onBackProducts} title={title}>
-      <div className={Styles.container}>
-        <div className={Styles.textColumn}>
-          
-          <div className={Styles.contentWrapper}>
-            <div className={Styles.fadeIn}>
-              <p>
-                The measuring unit (MU) is designed for measuring the mass and mass flow rate of well fluid 
-                as part of the oil and gas mixture, as well as the mass and mass flow rate of well fluid 
-                minus the mass of water and associated petroleum gas, reduced to standard conditions.
-              </p>
+    <div className={Styles.page}>
+      <main>
+        <section
+          className={Styles.hero}
+          aria-labelledby="agzu-title"
+        >
+          <div
+            className={Styles.heroPattern}
+            aria-hidden="true"
+          />
 
-              <div className={Styles.featureGrid}>
-                <div className={Styles.featureItem}>
-                  <div className={Styles.iconWrapper}>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" strokeWidth="2">
-                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                      <polyline points="22 4 12 14.01 9 11.01"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <h4>Quantity Control</h4>
-                    <p>Of well fluid and gas with results output to the control unit</p>
-                  </div>
-                </div>
-                <div className={Styles.featureItem}>
-                  <div className={Styles.iconWrapper}>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" strokeWidth="2">
-                      <circle cx="12" cy="12" r="10"/>
-                      <path d="M12 6v6l4 2"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <h4>Operational Purpose</h4>
-                    <p>Measurement of fluid mass, dehydrated oil, and gas volume</p>
-                  </div>
-                </div>
-                <div className={Styles.featureItem}>
-                  <div className={Styles.iconWrapper}>
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" strokeWidth="2">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                      <circle cx="12" cy="10" r="3"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <h4>Application Area</h4>
-                    <p>Pressure collection systems and automated control systems</p>
-                  </div>
-                </div>
+          <div className={Styles.container}>
+            <nav
+              className={Styles.breadcrumbs}
+              aria-label="Breadcrumbs"
+            >
+              <a href="/products/">Products</a>
+
+              <span aria-hidden="true">/</span>
+
+              <span aria-current="page">automatic group metering unit</span>
+            </nav>
+
+            <h1 id="agzu-title">
+              Automatic group{' '}
+              <em>metering unit</em>
+            </h1>
+
+            <p className={Styles.heroDescription}>
+              Equipment for measuring oil well production and monitoring process parameters.
+            </p>
+
+            <div className={Styles.heroActions}>
+              <a
+                className={Styles.primaryButton}
+                href="#equipment"
+              >
+                View configurations{' '}
+                <ArrowUpRight />
+              </a>
+
+              <a
+                className={Styles.secondaryButton}
+                href="/products/accounting-system/calculator/"
+              >
+                Calculate cost{' '}
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div className={Styles.heroFacts}>
+              <span>
+                <strong>2</strong> configurations
+              </span>
+
+              <span>
+                Stationary and mobile
+              </span>
+
+              <span>
+                Manufactured in Ufa
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section
+          className={Styles.collection}
+          id="equipment"
+          aria-labelledby="equipment-title"
+        >
+          <div className={Styles.container}>
+            <div className={Styles.sectionHeading}>
+              <div>
+                <span className={Styles.eyebrow}>
+                  01 / Equipment
+                </span>
+
+                <h2 id="equipment-title">
+                  Choose a metering unit configuration
+                </h2>
+              </div>
+
+              <p>
+                Select a model to view specifications, photos and documentation.
+              </p>
+            </div>
+
+            <div
+              ref={trackRef}
+              className={`${Styles.cards} ${Styles.cardsTwo}`}
+              role="region"
+              aria-label="Metering unit configurations"
+              tabIndex={0}
+            >
+              {models.map((model) => (
+                <EquipmentCard
+                  key={model.id}
+                  item={model}
+                />
+              ))}
+            </div>
+
+            <CategoryCarouselControls
+              labels={models.map((item) => item.label)}
+              activeIndex={activeIndex}
+              onSelect={scrollToCard}
+            />
+          </div>
+        </section>
+
+        <section
+          className={Styles.details}
+          aria-labelledby="details-title"
+        >
+          <div className={Styles.container}>
+            <div className={Styles.detailsIntro}>
+              <span className={Styles.eyebrow}>
+                02 / Purpose
+              </span>
+
+              <h2 id="details-title">
+                Well production measurement and metering
+              </h2>
+
+              <p>
+                The unit measures the mass and mass flow rate of well fluids. The configuration is selected to suit operating conditions and site requirements.
+              </p>
+            </div>
+
+            <div className={Styles.detailsList}>
+              <div>
+                <span>01</span>
+                <strong>Measurement</strong>
+                <p>
+                  Collecting data on the mass and flow rate of well fluids.
+                </p>
+              </div>
+
+              <div>
+                <span>02</span>
+                <strong>Monitoring</strong>
+                <p>
+                  Collecting process parameters during unit operation.
+                </p>
+              </div>
+
+              <div>
+                <span>03</span>
+                <strong>Data transmission</strong>
+                <p>
+                  Preparing measurement data for production accounting and analysis.
+                </p>
               </div>
             </div>
-          </div>          
-        </div>
+          </div>
+        </section>
 
-        <div className={Styles.cardsColumn}>
-          <Card
-            imgSrc={product_1_1.src}
-            title={cardTitle.stationary}
-            onClick={() => goToAccounting('stationary')}
-          />
-          <Card
-            imgSrc={product_1_2.src}
-            title={cardTitle.mobile}
-            onClick={() => goToAccounting('mobile')}
-          />
-        </div>
-      </div>
+        <section
+          className={Styles.contactCta}
+          aria-labelledby="contact-title"
+        >
+          <div className={Styles.container}>
+            <div>
+              <span className={Styles.eyebrow}>
+                Configuration for your site
+              </span>
+
+              <h2 id="contact-title">
+                Need a metering unit configuration for your project?
+              </h2>
+
+              <p>
+                Share your site parameters and our specialists will help you choose a configuration.
+              </p>
+            </div>
+
+            <a href="/products/accounting-system/calculator/">
+              Calculate cost{' '}
+              <ArrowUpRight />
+            </a>
+          </div>
+        </section>
+      </main>
 
       <BackToTop />
-    </LayoutBack>
+    </div>
   );
 };
