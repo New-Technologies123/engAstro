@@ -1,3 +1,4 @@
+import { formatProductTitle, productTitles, relatedProductTitles } from '../productTitles';
 import type { ProductDetailContent } from '../ProductDetail';
 import launchImage from '../../../../images/products/product_4.webp';
 import manifoldImage from '../../../../images/products/product_4_2.webp';
@@ -12,8 +13,7 @@ export const products = {
       href: "/products/preparation-systems/"
     },
     eyebrow: "Pipeline cleaning and inspection",
-    title: "Pipeline pig",
-    accent: "launchers and receivers",
+    ...productTitles.launch,
     description: "Designed for periodic launching and receiving of inspection tools, cleaning pigs and other pipeline devices.",
     image: launchImage.src,
     imageAlt: "Pipeline pig launchers and receivers",
@@ -99,21 +99,21 @@ export const products = {
       nextLabel: "Next product",
       items: [
         {
-          title: "BG",
+          title: relatedProductTitles.block,
           image: manifoldImage.src,
-          alt: "Water distribution manifold",
+          alt: formatProductTitle(productTitles.block),
           href: "/products/preparation-systems/block/"
         },
         {
-          title: "UOK-NKT",
+          title: relatedProductTitles.cleaning,
           image: cleaningImage.src,
-          alt: "Production tubing cleaning unit",
+          alt: formatProductTitle(productTitles.cleaning),
           href: "/products/preparation-systems/cleaning/"
         },
         {
-          title: "BDR",
+          title: relatedProductTitles.dosing,
           image: dosingImage.src,
-          alt: "Chemical dosing unit",
+          alt: formatProductTitle(productTitles.dosing),
           href: "/products/preparation-systems/dosing/"
         }
       ]
@@ -133,8 +133,7 @@ export const products = {
       href: "/products/preparation-systems/"
     },
     eyebrow: "Water flow distribution",
-    title: "Water distribution",
-    accent: "manifold (BG)",
+    ...productTitles.block,
     description: "Distributes water from cluster pumping stations to injection wells to maintain reservoir pressure.",
     image: manifoldImage.src,
     imageAlt: "Water distribution manifold",
@@ -197,21 +196,21 @@ export const products = {
       nextLabel: "Next product",
       items: [
         {
-          title: "UZPZ, UZPP",
+          title: relatedProductTitles.launch,
           image: launchImage.src,
-          alt: "Pipeline pig launchers and receivers",
+          alt: formatProductTitle(productTitles.launch),
           href: "/products/preparation-systems/launch/"
         },
         {
-          title: "UOK-NKT",
+          title: relatedProductTitles.cleaning,
           image: cleaningImage.src,
-          alt: "Production tubing cleaning unit",
+          alt: formatProductTitle(productTitles.cleaning),
           href: "/products/preparation-systems/cleaning/"
         },
         {
-          title: "BDR",
+          title: relatedProductTitles.dosing,
           image: dosingImage.src,
-          alt: "Chemical dosing unit",
+          alt: formatProductTitle(productTitles.dosing),
           href: "/products/preparation-systems/dosing/"
         }
       ]
@@ -231,8 +230,7 @@ export const products = {
       href: "/products/preparation-systems/"
     },
     eyebrow: "Production tubing cleaning",
-    title: "Production tubing",
-    accent: "cleaning unit",
+    ...productTitles.cleaning,
     description: "Automatically cleans the inner surface of oil well production tubing by scraping paraffin deposits from the walls.",
     image: cleaningImage.src,
     imageAlt: "Production tubing cleaning unit",
@@ -314,21 +312,21 @@ export const products = {
       nextLabel: "Next product",
       items: [
         {
-          title: "UZPZ, UZPP",
+          title: relatedProductTitles.launch,
           image: launchImage.src,
-          alt: "Pipeline pig launchers and receivers",
+          alt: formatProductTitle(productTitles.launch),
           href: "/products/preparation-systems/launch/"
         },
         {
-          title: "BG",
+          title: relatedProductTitles.block,
           image: manifoldImage.src,
-          alt: "Water distribution manifold",
+          alt: formatProductTitle(productTitles.block),
           href: "/products/preparation-systems/block/"
         },
         {
-          title: "BDR",
+          title: relatedProductTitles.dosing,
           image: dosingImage.src,
-          alt: "Chemical dosing unit",
+          alt: formatProductTitle(productTitles.dosing),
           href: "/products/preparation-systems/dosing/"
         }
       ]
@@ -348,8 +346,7 @@ export const products = {
       href: "/products/preparation-systems/"
     },
     eyebrow: "Chemical injection",
-    title: "Chemical",
-    accent: "dosing unit (BDR)",
+    ...productTitles.dosing,
     description: "Injects measured quantities of liquid demulsifiers and corrosion inhibitors into oil and gas transport and treatment systems.",
     image: dosingImage.src,
     imageAlt: "Chemical dosing unit",
@@ -420,21 +417,21 @@ export const products = {
       nextLabel: "Next product",
       items: [
         {
-          title: "UZPZ, UZPP",
+          title: relatedProductTitles.launch,
           image: launchImage.src,
-          alt: "Pipeline pig launchers and receivers",
+          alt: formatProductTitle(productTitles.launch),
           href: "/products/preparation-systems/launch/"
         },
         {
-          title: "BG",
+          title: relatedProductTitles.block,
           image: manifoldImage.src,
-          alt: "Water distribution manifold",
+          alt: formatProductTitle(productTitles.block),
           href: "/products/preparation-systems/block/"
         },
         {
-          title: "UOK-NKT",
+          title: relatedProductTitles.cleaning,
           image: cleaningImage.src,
-          alt: "Production tubing cleaning unit",
+          alt: formatProductTitle(productTitles.cleaning),
           href: "/products/preparation-systems/cleaning/"
         }
       ]

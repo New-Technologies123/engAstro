@@ -1,3 +1,4 @@
+import { formatProductTitle, productTitles, productCategoryTitles } from './productTitles';
 import { ArrowUpRight, CategoryCarouselControls, useCategoryCarousel } from '../../ui/carousel/CategoryCarousel';
 
 import Styles from './accounting.module.scss';
@@ -16,7 +17,7 @@ const accessories = [
     id: 'ervip',
     number: '01',
     label: 'Measurement',
-    title: 'ERVIP vortex flow meter',
+    title: formatProductTitle(productTitles.ervip),
     description:
       'Instrument for measuring process fluid flow in a process line.',
     image: ervipImage.src,
@@ -26,7 +27,7 @@ const accessories = [
     id: 'urpd',
     number: '02',
     label: 'Regulation',
-    title: 'Differential pressure regulator (URPD)',
+    title: formatProductTitle(productTitles.urpd),
     description:
       'Differential pressure regulation within a process system.',
     image: urpdImage.src,
@@ -36,7 +37,7 @@ const accessories = [
     id: 'psm',
     number: '03',
     label: 'Switching',
-    title: 'Multiport well selector (PSM)',
+    title: formatProductTitle(productTitles.psm),
     description:
       'Sequential connection of wells to the metering circuit.',
     image: psmImage.src,
@@ -46,7 +47,7 @@ const accessories = [
     id: 'kmr',
     number: '04',
     label: 'Flow control',
-    title: 'Magnetically controlled valve (KMR)',
+    title: formatProductTitle(productTitles.kmr),
     description:
       'Process fluid flow control in a process line.',
     image: kmrImage.src,
@@ -56,7 +57,7 @@ const accessories = [
     id: 'gidroprivod',
     number: '05',
     label: 'Actuation',
-    title: 'Hydraulic actuator (GP)',
+    title: formatProductTitle(productTitles.gidroprivod),
     description:
       'Actuation of process equipment mechanisms.',
     image: driveImage.src,
@@ -66,7 +67,7 @@ const accessories = [
     id: 'separation',
     number: '06',
     label: 'Separation',
-    title: 'Separation vessel',
+    title: formatProductTitle(productTitles.separation),
     description:
       'Vessel for separating oil well production fluids.',
     image: separatorImage.src,
@@ -114,8 +115,8 @@ export const Accessories = () => {
             </nav>
 
             <h1 id="accessories-title">
-              Components for{' '}
-              <em>automatic group metering units</em>
+              {productCategoryTitles.accessories.title}{' '}
+              <em>{productCategoryTitles.accessories.accent}</em>
             </h1>
 
             <p className={Styles.heroDescription}>

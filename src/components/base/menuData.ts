@@ -1,3 +1,5 @@
+import { formatProductTitle, productCategoryTitles, productTitles } from '../content/products/productTitles';
+
 /* ===== ДАННЫЕ МЕНЮ ===== */
 export const menuData = [
     {
@@ -6,81 +8,99 @@ export const menuData = [
         pageType: 'products',
         children: [
             {
-                title: 'Automated group metering unit',
+                title: formatProductTitle(productCategoryTitles.accountingSystem),
                 url: '/products/accounting-system/',
                 children: [
                     {
-                        title: '"Sputnik-massomer NT.1" the stationary automated group metering skid',
+                        title: formatProductTitle(productTitles.stationary),
                         url: '/products/accounting-system/stationary/',
                     },
                     {
-                        title: '"Sputnik-massomer NT.1" the mobile automated group metering skid',
+                        title: formatProductTitle(productTitles.mobile),
                         url: '/products/accounting-system/mobile/',
                     },
                 ],
             },
             {
-                title: 'Components for automated group metering system',
+                title: formatProductTitle(productCategoryTitles.accessories),
                 url: '/products/accessories/',
                 children: [
-                    { title: 'Vortex flow meter ERVIP', url: '/products/accessories/ervip/'},
-                    { title: 'Differential pressure adjusting device', url: '/products/accessories/urpd/'},
-                    { title: 'Multi-stream switching manifold', url: '/products/accessories/psm/'},
-                    { title: 'Magnetically adjusted flow control valve', url: '/products/accessories/kmr/'},
-                    { title: 'Hydraulic drive', url: '/products/accessories/gidroprivod/'},
-                    { title: 'Separation tank', url: '/products/accessories/separation/'},
+                    {
+                        title: formatProductTitle(productTitles.ervip),
+                        url: '/products/accessories/ervip/',
+                    },
+                    {
+                        title: formatProductTitle(productTitles.urpd),
+                        url: '/products/accessories/urpd/',
+                    },
+                    {
+                        title: formatProductTitle(productTitles.psm),
+                        url: '/products/accessories/psm/',
+                    },
+                    {
+                        title: formatProductTitle(productTitles.kmr),
+                        url: '/products/accessories/kmr/',
+                    },
+                    {
+                        title: formatProductTitle(productTitles.gidroprivod),
+                        url: '/products/accessories/gidroprivod/',
+                    },
+                    {
+                        title: formatProductTitle(productTitles.separation),
+                        url: '/products/accessories/separation/',
+                    },
                 ],
             },
             {
-                title: 'Hydrocarbon and formation fluid metering system',
+                title: formatProductTitle(productCategoryTitles.measuringSystem),
                 url: '/products/measuring-system/',
                 children: [
                     {
-                        title: 'Сrude oil custody transfer metering system',
+                        title: formatProductTitle(productTitles.oil),
                         url: '/products/measuring-system/oil/',
                     },
                     {
-                        title: 'Gas custody transfer metering system',
+                        title: formatProductTitle(productTitles.gas),
                         url: '/products/measuring-system/gas/',
                     },
                     {
-                        title: 'Water quantity metering system',
+                        title: formatProductTitle(productTitles.water),
                         url: '/products/measuring-system/water/',
                     },
                 ],
             },
             {
-                title: 'Oil, gas and water treatment systems',
+                title: formatProductTitle(productCategoryTitles.preparationSystems),
                 url: '/products/preparation-systems/',
                 children: [
                     {
-                        title: 'Pig launcher and receiver of intratubal cleaning and diagnostic facilities',
+                        title: formatProductTitle(productTitles.launch),
                         url: '/products/preparation-systems/launch/',
                     },
                     {
-                        title: 'Valve manifold',
+                        title: formatProductTitle(productTitles.block),
                         url: '/products/preparation-systems/block/',
                     },
                     {
-                        title: 'Tubing String Clarifier',
+                        title: formatProductTitle(productTitles.cleaning),
                         url: '/products/preparation-systems/cleaning/',
                     },
                     {
-                        title: 'Chemical injection skid',
+                        title: formatProductTitle(productTitles.dosing),
                         url: '/products/preparation-systems/dosing/',
                     },
                 ],
             },
             {
-                title: 'Oil, water and petroleum products pumping stations',
+                title: formatProductTitle(productCategoryTitles.pumpingStations),
                 url: '/products/pumping-stations/',
                 children: [
                     {
-                        title: 'Modular internal and  external pumping station',
+                        title: formatProductTitle(productTitles.internal),
                         url: '/products/pumping-stations/internal/',
                     },
                     {
-                        title: 'Modular multiphase pump station',
+                        title: formatProductTitle(productTitles.multiphase),
                         url: '/products/pumping-stations/multiphase/',
                     },
                 ],

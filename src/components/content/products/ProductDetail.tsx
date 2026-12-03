@@ -91,8 +91,8 @@ export const ProductDetail = ({ product }: { product: ProductDetailContent }) =>
         <section className={Styles.hero} aria-labelledby="product-title">
           <div className={Styles.container}>
             <nav className={Styles.breadcrumbs} aria-label="Breadcrumbs">
-              <a href="/products/">Products</a><span aria-hidden="true">›</span>
-              <a href={product.category.href}>{product.category.title}</a><span aria-hidden="true">›</span>
+              <a href="/products/">Products</a><span aria-hidden="true">/</span>
+              <a href={product.category.href}>{product.category.title}</a><span aria-hidden="true">/</span>
               <span aria-current="page">{product.shortName}</span>
             </nav>
             <div className={Styles.heroGrid}>

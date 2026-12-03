@@ -1,3 +1,4 @@
+import { formatProductTitle, productTitles, relatedProductTitles } from '../productTitles';
 import type { ProductDetailContent } from '../ProductDetail';
 import ervipImage from '../../../../images/products/product_2.webp';
 import urpdImage from '../../../../images/products/urpd.webp';
@@ -14,8 +15,7 @@ export const products = {
       href: "/products/accessories/"
     },
     eyebrow: "Components for metering units",
-    title: "Vortex flowmeter",
-    accent: "ERVIP",
+    ...productTitles.ervip,
     description: "An industrial instrument for measuring liquid and gas flow in Sputnik automated metering units.",
     image: ervipImage.src,
     imageAlt: "ERVIP vortex flowmeter",
@@ -99,33 +99,33 @@ export const products = {
       nextLabel: "Next component",
       items: [
         {
-          title: "URPD",
+          title: relatedProductTitles.urpd,
           image: urpdImage.src,
-          alt: "URPD differential pressure regulator",
+          alt: formatProductTitle(productTitles.urpd),
           href: "/products/accessories/urpd/"
         },
         {
-          title: "PSM",
+          title: relatedProductTitles.psm,
           image: psmImage.src,
-          alt: "PSM multiport well selector",
+          alt: formatProductTitle(productTitles.psm),
           href: "/products/accessories/psm/"
         },
         {
-          title: "KMR",
+          title: relatedProductTitles.kmr,
           image: kmrImage.src,
-          alt: "KMR magnetically controlled valve",
+          alt: formatProductTitle(productTitles.kmr),
           href: "/products/accessories/kmr/"
         },
         {
-          title: "Hydraulic drive",
+          title: relatedProductTitles.gidroprivod,
           image: hydraulicDriveImage.src,
-          alt: "GP hydraulic drive for a well selector",
+          alt: formatProductTitle(productTitles.gidroprivod),
           href: "/products/accessories/gidroprivod/"
         },
         {
-          title: "Separation vessel",
+          title: relatedProductTitles.separation,
           image: separationImage.src,
-          alt: "Separation vessel for an automatic group metering unit",
+          alt: formatProductTitle(productTitles.separation),
           href: "/products/accessories/separation/"
         }
       ]
@@ -145,8 +145,7 @@ export const products = {
       href: "/products/accessories/"
     },
     eyebrow: "Components for metering units",
-    title: "Differential pressure regulator",
-    accent: "URPD",
+    ...productTitles.urpd,
     description: "Operates in the level and differential pressure control system of Sputnik metering units. The leak-tight closure contains no rubber components.",
     image: urpdImage.src,
     imageAlt: "URPD differential pressure regulator",
@@ -221,33 +220,33 @@ export const products = {
       nextLabel: "Next component",
       items: [
         {
-          title: "ERVIP",
+          title: relatedProductTitles.ervip,
           image: ervipImage.src,
-          alt: "ERVIP vortex flowmeter",
+          alt: formatProductTitle(productTitles.ervip),
           href: "/products/accessories/ervip/"
         },
         {
-          title: "PSM",
+          title: relatedProductTitles.psm,
           image: psmImage.src,
-          alt: "PSM multiport well selector",
+          alt: formatProductTitle(productTitles.psm),
           href: "/products/accessories/psm/"
         },
         {
-          title: "KMR",
+          title: relatedProductTitles.kmr,
           image: kmrImage.src,
-          alt: "KMR magnetically controlled valve",
+          alt: formatProductTitle(productTitles.kmr),
           href: "/products/accessories/kmr/"
         },
         {
-          title: "Hydraulic drive",
+          title: relatedProductTitles.gidroprivod,
           image: hydraulicDriveImage.src,
-          alt: "GP hydraulic drive for a well selector",
+          alt: formatProductTitle(productTitles.gidroprivod),
           href: "/products/accessories/gidroprivod/"
         },
         {
-          title: "Separation vessel",
+          title: relatedProductTitles.separation,
           image: separationImage.src,
-          alt: "Separation vessel for an automatic group metering unit",
+          alt: formatProductTitle(productTitles.separation),
           href: "/products/accessories/separation/"
         }
       ]
@@ -267,8 +266,7 @@ export const products = {
       href: "/products/accessories/"
     },
     eyebrow: "Components for metering units",
-    title: "Multiport well selector",
-    accent: "PSM",
+    ...productTitles.psm,
     description: "Designed for manual and automatic well selection for measurement in Sputnik metering units. The shaft and carriage undergo special treatment.",
     image: psmImage.src,
     imageAlt: "PSM multiport well selector",
@@ -343,33 +341,33 @@ export const products = {
       nextLabel: "Next component",
       items: [
         {
-          title: "ERVIP",
+          title: relatedProductTitles.ervip,
           image: ervipImage.src,
-          alt: "ERVIP vortex flowmeter",
+          alt: formatProductTitle(productTitles.ervip),
           href: "/products/accessories/ervip/"
         },
         {
-          title: "URPD",
+          title: relatedProductTitles.urpd,
           image: urpdImage.src,
-          alt: "URPD differential pressure regulator",
+          alt: formatProductTitle(productTitles.urpd),
           href: "/products/accessories/urpd/"
         },
         {
-          title: "KMR",
+          title: relatedProductTitles.kmr,
           image: kmrImage.src,
-          alt: "KMR magnetically controlled valve",
+          alt: formatProductTitle(productTitles.kmr),
           href: "/products/accessories/kmr/"
         },
         {
-          title: "Hydraulic drive",
+          title: relatedProductTitles.gidroprivod,
           image: hydraulicDriveImage.src,
-          alt: "GP hydraulic drive for a well selector",
+          alt: formatProductTitle(productTitles.gidroprivod),
           href: "/products/accessories/gidroprivod/"
         },
         {
-          title: "Separation vessel",
+          title: relatedProductTitles.separation,
           image: separationImage.src,
-          alt: "Separation vessel for an automatic group metering unit",
+          alt: formatProductTitle(productTitles.separation),
           href: "/products/accessories/separation/"
         }
       ]
@@ -389,8 +387,7 @@ export const products = {
       href: "/products/accessories/"
     },
     eyebrow: "Components for metering units",
-    title: "Magnetically controlled valve",
-    accent: "KMR",
+    ...productTitles.kmr,
     description: "Controls liquid flow in Sputnik group metering units, replacing standard RR flow regulators.",
     image: kmrImage.src,
     imageAlt: "KMR magnetically controlled valve",
@@ -465,33 +462,33 @@ export const products = {
       nextLabel: "Next component",
       items: [
         {
-          title: "ERVIP",
+          title: relatedProductTitles.ervip,
           image: ervipImage.src,
-          alt: "ERVIP vortex flowmeter",
+          alt: formatProductTitle(productTitles.ervip),
           href: "/products/accessories/ervip/"
         },
         {
-          title: "URPD",
+          title: relatedProductTitles.urpd,
           image: urpdImage.src,
-          alt: "URPD differential pressure regulator",
+          alt: formatProductTitle(productTitles.urpd),
           href: "/products/accessories/urpd/"
         },
         {
-          title: "PSM",
+          title: relatedProductTitles.psm,
           image: psmImage.src,
-          alt: "PSM multiport well selector",
+          alt: formatProductTitle(productTitles.psm),
           href: "/products/accessories/psm/"
         },
         {
-          title: "Hydraulic drive",
+          title: relatedProductTitles.gidroprivod,
           image: hydraulicDriveImage.src,
-          alt: "GP hydraulic drive for a well selector",
+          alt: formatProductTitle(productTitles.gidroprivod),
           href: "/products/accessories/gidroprivod/"
         },
         {
-          title: "Separation vessel",
+          title: relatedProductTitles.separation,
           image: separationImage.src,
-          alt: "Separation vessel for an automatic group metering unit",
+          alt: formatProductTitle(productTitles.separation),
           href: "/products/accessories/separation/"
         }
       ]
@@ -511,8 +508,7 @@ export const products = {
       href: "/products/accessories/"
     },
     eyebrow: "Components for metering units",
-    title: "Hydraulic drive",
-    accent: "GP",
+    ...productTitles.gidroprivod,
     description: "Generates hydraulic pressure in the power cylinder of the PSM multiport well selector.",
     image: hydraulicDriveImage.src,
     imageAlt: "GP hydraulic drive for a well selector",
@@ -587,33 +583,33 @@ export const products = {
       nextLabel: "Next component",
       items: [
         {
-          title: "ERVIP",
+          title: relatedProductTitles.ervip,
           image: ervipImage.src,
-          alt: "ERVIP vortex flowmeter",
+          alt: formatProductTitle(productTitles.ervip),
           href: "/products/accessories/ervip/"
         },
         {
-          title: "URPD",
+          title: relatedProductTitles.urpd,
           image: urpdImage.src,
-          alt: "URPD differential pressure regulator",
+          alt: formatProductTitle(productTitles.urpd),
           href: "/products/accessories/urpd/"
         },
         {
-          title: "PSM",
+          title: relatedProductTitles.psm,
           image: psmImage.src,
-          alt: "PSM multiport well selector",
+          alt: formatProductTitle(productTitles.psm),
           href: "/products/accessories/psm/"
         },
         {
-          title: "KMR",
+          title: relatedProductTitles.kmr,
           image: kmrImage.src,
-          alt: "KMR magnetically controlled valve",
+          alt: formatProductTitle(productTitles.kmr),
           href: "/products/accessories/kmr/"
         },
         {
-          title: "Separation vessel",
+          title: relatedProductTitles.separation,
           image: separationImage.src,
-          alt: "Separation vessel for an automatic group metering unit",
+          alt: formatProductTitle(productTitles.separation),
           href: "/products/accessories/separation/"
         }
       ]
@@ -633,8 +629,7 @@ export const products = {
       href: "/products/accessories/"
     },
     eyebrow: "Components for metering units",
-    title: "Separation",
-    accent: "vessel",
+    ...productTitles.separation,
     description: "Separates the oil and gas mixture into liquid and gas phases in Sputnik metering units.",
     image: separationImage.src,
     imageAlt: "Separation vessel for an automatic group metering unit",
@@ -709,33 +704,33 @@ export const products = {
       nextLabel: "Next component",
       items: [
         {
-          title: "ERVIP",
+          title: relatedProductTitles.ervip,
           image: ervipImage.src,
-          alt: "ERVIP vortex flowmeter",
+          alt: formatProductTitle(productTitles.ervip),
           href: "/products/accessories/ervip/"
         },
         {
-          title: "URPD",
+          title: relatedProductTitles.urpd,
           image: urpdImage.src,
-          alt: "URPD differential pressure regulator",
+          alt: formatProductTitle(productTitles.urpd),
           href: "/products/accessories/urpd/"
         },
         {
-          title: "PSM",
+          title: relatedProductTitles.psm,
           image: psmImage.src,
-          alt: "PSM multiport well selector",
+          alt: formatProductTitle(productTitles.psm),
           href: "/products/accessories/psm/"
         },
         {
-          title: "KMR",
+          title: relatedProductTitles.kmr,
           image: kmrImage.src,
-          alt: "KMR magnetically controlled valve",
+          alt: formatProductTitle(productTitles.kmr),
           href: "/products/accessories/kmr/"
         },
         {
-          title: "Hydraulic drive",
+          title: relatedProductTitles.gidroprivod,
           image: hydraulicDriveImage.src,
-          alt: "GP hydraulic drive for a well selector",
+          alt: formatProductTitle(productTitles.gidroprivod),
           href: "/products/accessories/gidroprivod/"
         }
       ]

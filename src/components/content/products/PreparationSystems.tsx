@@ -1,3 +1,4 @@
+import { formatProductTitle, productTitles, productCategoryTitles } from './productTitles';
 import { ArrowUpRight, CategoryCarouselControls, useCategoryCarousel } from '../../ui/carousel/CategoryCarousel';
 
 import Styles from './accounting.module.scss';
@@ -15,7 +16,7 @@ const systems = [
     number: '01',
     label: 'Pipeline cleaning',
     title:
-      'Pipeline pig launcher and receiver (UZPZ, UZPP)',
+      formatProductTitle(productTitles.launch),
     description:
       'Launching and receiving pipeline cleaning and inspection tools.',
     image: launchImage.src,
@@ -25,7 +26,7 @@ const systems = [
     id: 'block',
     number: '02',
     label: 'Flow distribution',
-    title: 'Manifold skid (BG)',
+    title: formatProductTitle(productTitles.block),
     description:
       'Distributing and controlling process fluid flows at the site.',
     image: blockImage.src,
@@ -35,7 +36,7 @@ const systems = [
     id: 'cleaning',
     number: '03',
     label: 'Tubing cleaning',
-    title: 'Tubing string cleaning device (UOK-NKT)',
+    title: formatProductTitle(productTitles.cleaning),
     description:
       'Cleaning tubing strings during equipment operation.',
     image: cleaningImage.src,
@@ -45,7 +46,7 @@ const systems = [
     id: 'dosing',
     number: '04',
     label: 'Chemical dosing',
-    title: 'Chemical injection skid (BDR)',
+    title: formatProductTitle(productTitles.dosing),
     description:
       'Controlled injection of chemicals into the process.',
     image: dosingImage.src,
@@ -83,8 +84,8 @@ export const PreparationSystems = () => {
             </nav>
 
             <h1 id="preparation-title">
-              Treatment systems{' '}
-              <em>for oil, gas and water</em>
+              {productCategoryTitles.preparationSystems.title}{' '}
+              <em>{productCategoryTitles.preparationSystems.accent}</em>
             </h1>
 
             <p className={Styles.heroDescription}>

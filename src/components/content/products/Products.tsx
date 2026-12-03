@@ -1,3 +1,4 @@
+import { formatProductTitle, productCategoryTitles } from './productTitles';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import Styles from './scroll.module.scss';
@@ -26,7 +27,7 @@ const products: ProductCategory[] = [
     id: 'accounting-system',
     number: '01',
     label: 'Metering and measurement',
-    title: 'Automatic group metering units',
+    title: formatProductTitle(productCategoryTitles.accountingSystem),
     description:
       'Stationary and mobile units for measuring well production.',
     image: product_1.src,
@@ -36,7 +37,7 @@ const products: ProductCategory[] = [
     id: 'accessories',
     number: '02',
     label: 'Components',
-    title: 'Components for automatic group metering units',
+    title: formatProductTitle(productCategoryTitles.accessories),
     description:
       'Flow meters, well selectors, valves and other components for metering units.',
     image: product_2.src,
@@ -46,7 +47,7 @@ const products: ProductCategory[] = [
     id: 'measuring-system',
     number: '03',
     label: 'Metering systems',
-    title: 'Hydrocarbon and well fluid metering systems',
+    title: formatProductTitle(productCategoryTitles.measuringSystem),
     description:
       'Solutions for measuring the quantity and quality of oil, gas and water.',
     image: product_3.src,
@@ -56,7 +57,7 @@ const products: ProductCategory[] = [
     id: 'preparation-systems',
     number: '04',
     label: 'Treatment',
-    title: 'Oil, gas and water treatment systems',
+    title: formatProductTitle(productCategoryTitles.preparationSystems),
     description:
       'Equipment for treatment, cleaning and chemical dosing at oilfield facilities.',
     image: product_4.src,
@@ -66,7 +67,7 @@ const products: ProductCategory[] = [
     id: 'pumping-stations',
     number: '05',
     label: 'Pumping',
-    title: 'Transfer pumping stations',
+    title: formatProductTitle(productCategoryTitles.pumpingStations),
     description:
       'Packaged stations for transferring oil, petroleum products and water.',
     image: product_5.src,

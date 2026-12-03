@@ -1,3 +1,4 @@
+import { formatProductTitle, productTitles, productCategoryTitles } from './productTitles';
 import { ArrowUpRight, CategoryCarouselControls, useCategoryCarousel } from '../../ui/carousel/CategoryCarousel';
 
 import Styles from './accounting.module.scss';
@@ -12,7 +13,7 @@ const models = [
     id: 'stationary',
     number: '01',
     label: 'Stationary configuration',
-    title: 'Sputnik — Massomer NT.1 Automatic Group Metering Unit',
+    title: formatProductTitle(productTitles.stationary),
     description:
       'For continuous operation at well pads and oil production facilities.',
     features: ['Permanent installation', 'Well production metering'],
@@ -23,7 +24,7 @@ const models = [
     id: 'mobile',
     number: '02',
     label: 'Mobile configuration',
-    title: 'Sputnik — Massomer NT.1 Automatic Group Metering Unit',
+    title: formatProductTitle(productTitles.mobile),
     description:
       'For temporary deployment and rapid relocation between sites.',
     features: ['Temporary deployment', 'Relocation between sites'],
@@ -56,12 +57,12 @@ export const AccountingSystem = () => {
 
               <span aria-hidden="true">/</span>
 
-              <span aria-current="page">automatic group metering unit</span>
+              <span aria-current="page">Automatic group metering unit</span>
             </nav>
 
             <h1 id="agzu-title">
-              Automatic group{' '}
-              <em>metering unit</em>
+              {productCategoryTitles.accountingSystem.title}{' '}
+              <em>{productCategoryTitles.accountingSystem.accent}</em>
             </h1>
 
             <p className={Styles.heroDescription}>

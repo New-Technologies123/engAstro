@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { formatProductTitle, productTitles, relatedProductTitles } from '../productTitles';
 import Styles from '../products.module.scss';
 import AgzuStyles from './agzu-product.module.scss';
 import { ArrowUpRightIcon } from '../../../ui/icon/ArrowUpRightIcon';
@@ -67,7 +68,7 @@ export const AgzuProduct = ({ configuration }: { configuration: keyof typeof con
             <div className={Styles.heroGrid}>
               <div className={Styles.heroContent}>
                 <span className={Styles.eyebrow}>Automatic group metering unit</span>
-                <h1 id="product-title">Sputnik — Massomer NT.1<em>{item.label} configuration</em></h1>
+                <h1 id="product-title">{productTitles[configuration].title}<em>{productTitles[configuration].accent}</em></h1>
                 <p className={Styles.heroDescription}>{item.description}</p>
                 <div className={Styles.heroActions}>
                   <a className={Styles.primaryButton} href="#questionnaires">Technical questionnaire <ArrowUpRightIcon /></a>
@@ -162,17 +163,17 @@ export const AgzuProduct = ({ configuration }: { configuration: keyof typeof con
             <div className={Styles.sectionHeading}>
               <div>
                 <span className={Styles.eyebrow}>04 / Other configuration</span>
-                <h2 id="related-title">{related.label} metering unit</h2>
+                <h2 id="related-title">Related products</h2>
               </div>
             </div>
             <div className={AgzuStyles.relatedTrack}>
               <article className={Styles.relatedCard}>
                 <a href={`/products/accounting-system/${item.related}/`}>
                   <div className={Styles.relatedImage}>
-                    <img src={related.image.src} alt={`${related.label} Sputnik — Massomer NT.1 metering unit`} loading="lazy" />
+                    <img src={related.image.src} alt={formatProductTitle(productTitles[item.related])} loading="lazy" />
                   </div>
                   <div className={Styles.relatedInfo}>
-                    <strong>{related.label} metering unit</strong>
+                    <strong>{relatedProductTitles[item.related]}</strong>
                     <span aria-hidden="true"><ArrowUpRightIcon /></span>
                   </div>
                 </a>

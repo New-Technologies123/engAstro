@@ -1,3 +1,4 @@
+import { formatProductTitle, productTitles, productCategoryTitles } from './productTitles';
 import { ArrowUpRight, CategoryCarouselControls, useCategoryCarousel } from '../../ui/carousel/CategoryCarousel';
 
 import Styles from './accounting.module.scss';
@@ -13,7 +14,7 @@ const stations = [
     number: '01',
     label: 'Oil transfer',
     title:
-      'Packaged pumping station for on-site and off-site oil transfer',
+      formatProductTitle(productTitles.internal),
     description:
       'A solution for oil transfer within and between facilities, with operating parameter monitoring.',
     image: transferImage.src,
@@ -23,7 +24,7 @@ const stations = [
     id: 'multiphase',
     number: '02',
     label: 'Multiphase pumping',
-    title: 'Packaged multiphase pumping station',
+    title: formatProductTitle(productTitles.multiphase),
     description:
       'A unit for pumping multiphase well production fluids in oilfield conditions.',
     image: multiphaseImage.src,
@@ -61,8 +62,8 @@ export const PumpingStations = () => {
             </nav>
 
             <h1 id="pumping-title">
-              Pumping stations{' '}
-              <em>for oil and gas facilities</em>
+              {productCategoryTitles.pumpingStations.title}{' '}
+              <em>{productCategoryTitles.pumpingStations.accent}</em>
             </h1>
 
             <p className={Styles.heroDescription}>

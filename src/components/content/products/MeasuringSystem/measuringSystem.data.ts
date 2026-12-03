@@ -1,3 +1,4 @@
+import { formatProductTitle, productTitles, relatedProductTitles } from '../productTitles';
 import type { ProductDetailContent } from '../ProductDetail';
 import oilImage from '../../../../images/products/product_3.webp';
 import gasImage from '../../../../images/products/product_3_1.webp';
@@ -11,8 +12,7 @@ export const products = {
       href: "/products/measuring-system/"
     },
     eyebrow: "Oil measurement and metering",
-    title: "Oil quantity and quality measurement system",
-    accent: "SIKN",
+    ...productTitles.oil,
     description: "A system for automated measurement of oil and petroleum product quantities and their key quality parameters.",
     image: oilImage.src,
     imageAlt: "SIKN oil quantity and quality measurement system",
@@ -87,15 +87,15 @@ export const products = {
       nextLabel: "Next system",
       items: [
         {
-          title: "SIKG · Gas",
+          title: relatedProductTitles.gas,
           image: gasImage.src,
-          alt: "SIKG gas measurement system",
+          alt: formatProductTitle(productTitles.gas),
           href: "/products/measuring-system/gas/"
         },
         {
-          title: "SIKV · Water",
+          title: relatedProductTitles.water,
           image: waterImage.src,
-          alt: "SIKV water measurement system",
+          alt: formatProductTitle(productTitles.water),
           href: "/products/measuring-system/water/"
         }
       ]
@@ -115,8 +115,7 @@ export const products = {
       href: "/products/measuring-system/"
     },
     eyebrow: "Gas measurement and metering",
-    title: "Gas quantity measurement system",
-    accent: "SIKG",
+    ...productTitles.gas,
     description: "A system for automated metering of natural and petroleum gas, including component composition analysis during transport, storage and processing.",
     image: gasImage.src,
     imageAlt: "SIKG gas quantity measurement system",
@@ -191,15 +190,15 @@ export const products = {
       nextLabel: "Next system",
       items: [
         {
-          title: "SIKN · Oil",
+          title: relatedProductTitles.oil,
           image: oilImage.src,
-          alt: "SIKN oil measurement system",
+          alt: formatProductTitle(productTitles.oil),
           href: "/products/measuring-system/oil/"
         },
         {
-          title: "SIKV · Water",
+          title: relatedProductTitles.water,
           image: waterImage.src,
-          alt: "SIKV water measurement system",
+          alt: formatProductTitle(productTitles.water),
           href: "/products/measuring-system/water/"
         }
       ]
@@ -219,8 +218,7 @@ export const products = {
       href: "/products/measuring-system/"
     },
     eyebrow: "Water measurement and metering",
-    title: "Water quantity measurement system",
-    accent: "SIKV",
+    ...productTitles.water,
     description: "An integrated set of instruments and equipment for measuring water mass or volumetric flow rate, pressure and temperature.",
     image: waterImage.src,
     imageAlt: "SIKV water quantity measurement system",
@@ -295,15 +293,15 @@ export const products = {
       nextLabel: "Next system",
       items: [
         {
-          title: "SIKN · Oil",
+          title: relatedProductTitles.oil,
           image: oilImage.src,
-          alt: "SIKN oil measurement system",
+          alt: formatProductTitle(productTitles.oil),
           href: "/products/measuring-system/oil/"
         },
         {
-          title: "SIKG · Gas",
+          title: relatedProductTitles.gas,
           image: gasImage.src,
-          alt: "SIKG gas measurement system",
+          alt: formatProductTitle(productTitles.gas),
           href: "/products/measuring-system/gas/"
         }
       ]

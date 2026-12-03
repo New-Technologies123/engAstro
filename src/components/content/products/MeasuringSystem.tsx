@@ -1,3 +1,4 @@
+import { formatProductTitle, productTitles, productCategoryTitles } from './productTitles';
 import { ArrowUpRight, CategoryCarouselControls, useCategoryCarousel } from '../../ui/carousel/CategoryCarousel';
 
 import Styles from './accounting.module.scss';
@@ -13,7 +14,7 @@ const systems = [
     id: 'oil',
     number: '01',
     label: 'Oil',
-    title: 'Oil quantity and quality measurement system (SIKN)',
+    title: formatProductTitle(productTitles.oil),
     description:
       'Measuring oil quantity and quality during receipt and delivery.',
     image: oilImage.src,
@@ -23,7 +24,7 @@ const systems = [
     id: 'gas',
     number: '02',
     label: 'Gas',
-    title: 'Gas quantity measurement system (SIKG)',
+    title: formatProductTitle(productTitles.gas),
     description:
       'Automated gas quantity measurement and transmission of monitoring data.',
     image: gasImage.src,
@@ -33,7 +34,7 @@ const systems = [
     id: 'water',
     number: '03',
     label: 'Water',
-    title: 'Water quantity measurement system (SIKV)',
+    title: formatProductTitle(productTitles.water),
     description:
       'Monitoring the quantity of produced and treated water in a process system.',
     image: waterImage.src,
@@ -71,8 +72,8 @@ export const MeasuringSystem = () => {
             </nav>
 
             <h1 id="measuring-title">
-              Metering systems{' '}
-              <em>for oil, gas and water</em>
+              {productCategoryTitles.measuringSystem.title}{' '}
+              <em>{productCategoryTitles.measuringSystem.accent}</em>
             </h1>
 
             <p className={Styles.heroDescription}>

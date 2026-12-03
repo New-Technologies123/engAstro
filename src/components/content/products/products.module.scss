@@ -895,9 +895,9 @@
 .relatedInfo {
   position: relative;
   z-index: 1;
-  display: flex;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 18px;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
   min-height: 54px;
   padding: 15px;
@@ -905,12 +905,15 @@
 }
 
 .relatedInfo strong {
+  grid-column: 2;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.3;
+  text-align: center;
 }
 
 .relatedInfo>span {
+  grid-column: 3;
   color: var(--blue);
   font-size: 18px;
 }

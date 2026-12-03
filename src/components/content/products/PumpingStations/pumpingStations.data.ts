@@ -1,3 +1,4 @@
+import { formatProductTitle, productTitles, relatedProductTitles } from '../productTitles';
 import type { ProductDetailContent } from '../ProductDetail';
 import internalImage from '../../../../images/products/product_5.webp';
 import multiphaseImage from '../../../../images/products/product_5_1.webp';
@@ -10,8 +11,7 @@ export const products = {
       href: "/products/pumping-stations/"
     },
     eyebrow: "Internal and external oil transfer",
-    title: "Modular pumping station",
-    accent: "for oil transfer",
+    ...productTitles.internal,
     description: "Transports oil, petroleum products and condensate in gathering and treatment systems, as well as within and between tank farms and external facilities.",
     image: internalImage.src,
     imageAlt: "Modular oil transfer pumping station",
@@ -90,9 +90,9 @@ export const products = {
       nextLabel: "Next product",
       items: [
         {
-          title: "Multiphase pumping station",
+          title: relatedProductTitles.multiphase,
           image: multiphaseImage.src,
-          alt: "Modular multiphase pumping station",
+          alt: formatProductTitle(productTitles.multiphase),
           href: "/products/pumping-stations/multiphase/"
         }
       ]
@@ -112,8 +112,7 @@ export const products = {
       href: "/products/pumping-stations/"
     },
     eyebrow: "Multiphase production pumping",
-    title: "Modular multiphase",
-    accent: "pumping station",
+    ...productTitles.multiphase,
     description: "Pumps gas-liquid mixtures from wells without preliminary gas separation.",
     image: multiphaseImage.src,
     imageAlt: "Modular multiphase pumping station",
@@ -192,9 +191,9 @@ export const products = {
       nextLabel: "Next product",
       items: [
         {
-          title: "Oil transfer station",
+          title: relatedProductTitles.internal,
           image: internalImage.src,
-          alt: "Modular oil transfer pumping station",
+          alt: formatProductTitle(productTitles.internal),
           href: "/products/pumping-stations/internal/"
         }
       ]
