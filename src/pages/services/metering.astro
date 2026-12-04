@@ -5,11 +5,10 @@ import { Footer } from "../../components/base/Footer";
 import { Content } from "../../components/base/Content";
 import { Metering as MeteringContent } from "../../components/content/services/Metering";
 
-const title = "Mobile Oil Well Flow Measurement | New Technologies";
 const description = "Oil well flow measurement using mobile metering units, from equipment delivery and connection to data processing and reporting.";
 ---
 
-<Layout title={title} description={description} lang="en">
+<Layout description={description} lang="en">
   <Header pageType="services" client:load />
     <Content>
       <MeteringContent client:load />

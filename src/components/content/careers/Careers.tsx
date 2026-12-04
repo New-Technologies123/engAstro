@@ -2,337 +2,7 @@ import Styles from './careers.module.scss';
 import { Vacancy } from '../../ui/vacancy/Vacancy';
 import { useMemo, useState } from 'react';
 
-type TCareers =
-    | 'vacancy1'
-    | 'vacancy2'
-    | 'vacancy3'
-    | 'vacancy4'
-    | 'vacancy5'
-    | 'vacancy6'
-    | 'vacancy7'
-    | 'vacancy8'
-    | 'vacancy9'
-    | 'vacancy10'
-    | 'vacancy11'
-    | 'vacancy12'
-    | 'vacancy13'
-    | 'vacancy14'
-    | 'vacancy15'
-    | 'vacancy16'
-    | 'vacancy17'
-    | 'vacancy18'
-    | 'vacancy19'
-    | 'vacancy20'
-    | 'vacancy21'
-    | 'vacancy22'
-    | 'vacancy23'
-    | 'vacancy24';
-
-type VacancyType = 'ufa' | 'shift';
-
-type VacancyData = {
-    id: TCareers;
-    title: string;
-    experience: string;
-    employment: string;
-    schedule: string;
-    type: VacancyType;
-    searchText: string;
-};
-
-const vacancies: VacancyData[] = [
-    // =========================================================
-    // UFA
-    // =========================================================
-
-    {
-        id: 'vacancy10',
-        title: 'Lead Economist',
-        experience: 'Experience: 3–6 years',
-        employment: 'Full-time',
-        schedule: 'Schedule: 5/2',
-        type: 'ufa',
-        searchText: 'lead economist ufa economics',
-    },
-    {
-        id: 'vacancy3',
-        title: 'Instrumentation & Automation Commissioning Engineer',
-        experience: 'Experience: 3–6 years',
-        employment: 'Full-time',
-        schedule: 'Schedule: 5/2',
-        type: 'ufa',
-        searchText:
-            'commissioning engineer instrumentation automation ufa engineer',
-    },
-    {
-        id: 'vacancy11',
-        title: 'Process Engineer',
-        experience: 'Experience: 1–3 years',
-        employment: 'Full-time',
-        schedule: 'Schedule: 5/2',
-        type: 'ufa',
-        searchText: 'process engineer ufa production',
-    },
-    {
-        id: 'vacancy15',
-        title: 'Production Worker',
-        experience: 'Experience: not required',
-        employment: 'Part-time',
-        schedule: 'Schedule: 5/2 and other options',
-        type: 'ufa',
-        searchText: 'production worker ufa worker',
-    },
-    {
-        id: 'vacancy22',
-        title: 'Design Engineer',
-        experience: 'Experience: 1–3 years',
-        employment: 'Full-time',
-        schedule: 'Schedule: 5/2',
-        type: 'ufa',
-        searchText: 'design engineer ufa engineering',
-    },
-    {
-        id: 'vacancy1',
-        title: 'Thermal Equipment Installation Technician',
-        experience: 'Experience: 1–3 years',
-        employment: 'Full-time',
-        schedule: 'Schedule: 5/2',
-        type: 'ufa',
-        searchText: 'installation technician ufa installation',
-    },
-    {
-        id: 'vacancy13',
-        title: 'Turner / Machinist',
-        experience: 'Experience: 1–3 years',
-        employment: 'Full-time',
-        schedule: 'Schedule: 5/2',
-        type: 'ufa',
-        searchText: 'turner machinist ufa production',
-    },
-    {
-        id: 'vacancy5',
-        title: 'Occupational Health and Safety Specialist',
-        experience: 'Experience: 1–3 years',
-        employment: 'Full-time',
-        schedule: 'Schedule: 5/2',
-        type: 'ufa',
-        searchText:
-            'occupational health safety specialist ufa hse safety',
-    },
-    {
-        id: 'vacancy17',
-        title: 'Industrial Painter',
-        experience: 'Experience: 1–3 years',
-        employment: 'Full-time',
-        schedule: 'Schedule: 5/2',
-        type: 'ufa',
-        searchText: 'industrial painter metal ufa production',
-    },
-    {
-        id: 'vacancy14',
-        title: 'Process Engineer',
-        experience: 'Experience: 1–3 years',
-        employment: 'Full-time',
-        schedule: 'Schedule: 5/2',
-        type: 'ufa',
-        searchText: 'process engineer ufa production',
-    },
-    {
-        id: 'vacancy16',
-        title: 'Electric and Gas Welder',
-        experience: 'Experience: 1–3 years',
-        employment: 'Full-time',
-        schedule: 'Schedule: 5/2',
-        type: 'ufa',
-        searchText: 'electric gas welder welder ufa production',
-    },
-    {
-        id: 'vacancy7',
-        title: 'Quality Control Inspector — Metallurgy',
-        experience: 'Experience: 1–3 years',
-        employment: 'Full-time',
-        schedule: 'Schedule: 5/2',
-        type: 'ufa',
-        searchText:
-            'quality control inspector metallurgy ufa quality',
-    },
-    {
-        id: 'vacancy12',
-        title: 'Mechanical Assembly Technician',
-        experience: 'Experience: 1–3 years',
-        employment: 'Full-time',
-        schedule: 'Schedule: 5/2',
-        type: 'ufa',
-        searchText:
-            'mechanical assembly technician ufa production',
-    },
-    {
-        id: 'vacancy21',
-        title: 'Well Dewaxing Operator (Kharampur)',
-        experience: 'Experience: 3–6 years',
-        employment: 'Full-time',
-        schedule: 'Schedule: 5/2',
-        type: 'ufa',
-        searchText:
-            'well dewaxing operator kharampur ufa oil',
-    },
-    {
-        id: 'vacancy2',
-        title: 'Estimator Engineer — Tender Department',
-        experience: 'Experience: 1–3 years',
-        employment: 'Full-time',
-        schedule: 'Schedule: 5/2',
-        type: 'ufa',
-        searchText:
-            'estimator engineer tender department ufa estimate tender',
-    },
-    {
-        id: 'vacancy18',
-        title: 'Team of Welders and Installation Technicians',
-        experience: 'Experience: 1–3 years',
-        employment: 'Full-time',
-        schedule: 'Schedule: 5/2',
-        type: 'ufa',
-        searchText:
-            'team welders installation technicians ufa welding installation',
-    },
-    {
-        id: 'vacancy19',
-        title: 'Production Facility Cleaner',
-        experience: 'Experience: not required',
-        employment: 'Part-time',
-        schedule: 'Schedule: 5/2 and other options',
-        type: 'ufa',
-        searchText:
-            'production facility cleaner ufa cleaning',
-    },
-    {
-        id: 'vacancy4',
-        title: 'Lead Design Engineer',
-        experience: 'Experience: 3–6 years',
-        employment: 'Full-time',
-        schedule: 'Schedule: 5/2',
-        type: 'ufa',
-        searchText:
-            'lead design engineer ufa engineering',
-    },
-
-    // =========================================================
-    // SHIFT WORK
-    // =========================================================
-
-    {
-        id: 'vacancy20',
-        title: 'Instrumentation & Automation Supervisor (Surgutneftegas)',
-        experience: 'Experience: 1–3 years',
-        employment: 'Shift work: 30 or 60 shifts',
-        schedule: '',
-        type: 'shift',
-        searchText:
-            'instrumentation automation supervisor surgutneftegas shift surgut',
-    },
-    {
-        id: 'vacancy9',
-        title: 'Category C Driver (Kharampur)',
-        experience: 'Experience: 1–3 years',
-        employment: 'Shift work: 30 or 45 shifts',
-        schedule: 'Schedule: 5/2',
-        type: 'shift',
-        searchText:
-            'category c driver kharampur shift',
-    },
-    {
-        id: 'vacancy8',
-        title: 'Instrumentation & Automation Technician (Surgut)',
-        experience: 'Experience: 1–3 years',
-        employment: 'Shift work: 30 shifts',
-        schedule: 'Schedule: 6/1',
-        type: 'shift',
-        searchText:
-            'instrumentation automation technician surgut shift',
-    },
-    {
-        id: 'vacancy6',
-        title: 'Driver (Category C), Khanty-Mansi Autonomous Okrug',
-        experience: 'Experience: 1–3 years',
-        employment: 'Shift work: 30 shifts',
-        schedule: '',
-        type: 'shift',
-        searchText:
-            'category c driver khmao shift',
-    },
-    {
-        id: 'vacancy23',
-        title: 'Category C Driver (Gubkinsky)',
-        experience: 'Experience: 1–3 years',
-        employment: 'Shift work: 30 shifts',
-        schedule: 'Schedule: 6/1',
-        type: 'shift',
-        searchText:
-            'category c driver gubkinsky shift',
-    },
-    {
-        id: 'vacancy24',
-        title: 'Well Testing Operator (Gubkinsky)',
-        experience: 'Experience: 1–3 years',
-        employment: 'Shift work: 30 shifts',
-        schedule: 'Schedule: 6/1',
-        type: 'shift',
-        searchText:
-            'well testing operator gubkinsky shift oil',
-    },
-];
-
-const vacancyLinks: Record<TCareers, string> = {
-    vacancy1:
-        'https://ufa.hh.ru/vacancy/136382290?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy2:
-        'https://ufa.hh.ru/vacancy/136726516?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy3:
-        'https://ufa.hh.ru/vacancy/136685420?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy4:
-        'https://ufa.hh.ru/vacancy/136602952?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy5:
-        'https://ufa.hh.ru/vacancy/136435976?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy6:
-        'https://ufa.hh.ru/vacancy/136257799?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy7:
-        'https://ufa.hh.ru/vacancy/136825067?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy8:
-        'https://ufa.hh.ru/vacancy/136384308?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy9:
-        'https://ufa.hh.ru/vacancy/136574447?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy10:
-        'https://ufa.hh.ru/vacancy/136428407?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy11:
-        'https://ufa.hh.ru/vacancy/135275235?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy12:
-        'https://ufa.hh.ru/vacancy/136211327?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy13:
-        'https://ufa.hh.ru/vacancy/136488489?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy14:
-        'https://ufa.hh.ru/vacancy/135275235?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy15:
-        'https://ufa.hh.ru/vacancy/136408407?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy16:
-        'https://ufa.hh.ru/vacancy/136365814?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy17:
-        'https://ufa.hh.ru/vacancy/135707059?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy18:
-        'https://ufa.hh.ru/vacancy/136384517?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy19:
-        'https://ufa.hh.ru/vacancy/136617297?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy20:
-        'https://ufa.hh.ru/vacancy/136239971?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy21:
-        'https://ufa.hh.ru/vacancy/136574407?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy22:
-        'https://ufa.hh.ru/vacancy/136238661?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy23:
-        'https://ufa.hh.ru/vacancy/136835771?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-    vacancy24:
-        'https://ufa.hh.ru/vacancy/136835847?hhtmFromLabel=employer_vacancy_tab&hhtmFrom=employer',
-};
+import { vacancies, vacancyLinks, type VacancyType } from './vacanciesData';
 
 export const Careers = () => {
     const [search, setSearch] = useState('');
@@ -357,15 +27,13 @@ export const Careers = () => {
         });
     }, [search, filter]);
 
-    const ufaVacancies = filteredVacancies.filter(
-        (vacancy) => vacancy.type === 'ufa'
-    );
+    const groups: { type: VacancyType; title: string; description: string; location: string }[] = [
+        { type: 'ufa', title: 'Work in Ufa', description: 'Office and production roles', location: 'Ufa, Russia' },
+        { type: 'nefteyugansk', title: 'Work in Nefteyugansk', description: 'Regional opportunities', location: 'Nefteyugansk, Russia' },
+        { type: 'shift', title: 'Rotational Work', description: 'Projects across Russia', location: 'Rotational work' },
+    ];
 
-    const shiftVacancies = filteredVacancies.filter(
-        (vacancy) => vacancy.type === 'shift'
-    );
-
-    const openVacancy = (vacancy: TCareers) => {
+    const openVacancy = (vacancy: string) => {
         window.open(
             vacancyLinks[vacancy],
             '_blank',
@@ -497,7 +165,7 @@ export const Careers = () => {
                 </div>
 
                 <div className={Styles.stat}>
-                    <strong>2</strong>
+                    <strong>{groups.length}</strong>
                     <span>
                         employment
                         <br />
@@ -506,7 +174,7 @@ export const Careers = () => {
                 </div>
 
                 <div className={Styles.stat}>
-                    <strong>24</strong>
+                    <strong>{vacancies.length}</strong>
                     <span>
                         current
                         <br />
@@ -601,6 +269,14 @@ export const Careers = () => {
 
                             <button
                                 type="button"
+                                className={filter === 'nefteyugansk' ? Styles.filterActive : ''}
+                                onClick={() => setFilter('nefteyugansk')}
+                            >
+                                Nefteyugansk
+                            </button>
+
+                            <button
+                                type="button"
                                 className={
                                     filter === 'shift'
                                         ? Styles.filterActive
@@ -608,7 +284,7 @@ export const Careers = () => {
                                 }
                                 onClick={() => setFilter('shift')}
                             >
-                                Shift
+                                Rotational work
                             </button>
                         </div>
 
@@ -645,87 +321,39 @@ export const Careers = () => {
                     </div>
                 )}
 
-                {/* UFA */}
+                {groups.map((group, index) => {
+                    const groupVacancies = filteredVacancies.filter((vacancy) => vacancy.type === group.type);
+                    if (groupVacancies.length === 0) return null;
 
-                {ufaVacancies.length > 0 && (
-                    <div className={Styles.vacancyGroup}>
-                        <div className={Styles.groupHeader}>
-                            <div>
-                                <span className={Styles.groupIndex}>
-                                    01
-                                </span>
-
+                    return (
+                        <div className={Styles.vacancyGroup} key={group.type}>
+                            <div className={Styles.groupHeader}>
                                 <div>
-                                    <h3>Work in Ufa</h3>
-
-                                    <p>
-                                        Production facility
-                                    </p>
+                                    <span className={Styles.groupIndex}>
+                                        {String(index + 1).padStart(2, '0')}
+                                    </span>
+                                    <div>
+                                        <h3>{group.title}</h3>
+                                        <p>{group.description}</p>
+                                    </div>
                                 </div>
+                                <span className={Styles.location}>{group.location}</span>
                             </div>
-
-                            <span className={Styles.location}>
-                                Blagovarskaya 16/2
-                            </span>
-                        </div>
-
-                        <div className={Styles.team}>
-                            {ufaVacancies.map((vacancy) => (
-                                <Vacancy
-                                    key={vacancy.id}
-                                    header={vacancy.title}
-                                    title={vacancy.experience}
-                                    experience={vacancy.employment}
-                                    employmentType={vacancy.schedule}
-                                    onClick={() =>
-                                        openVacancy(vacancy.id)
-                                    }
-                                />
-                            ))}
-                        </div>
-                    </div>
-                )}
-
-                {/* SHIFT */}
-
-                {shiftVacancies.length > 0 && (
-                    <div className={Styles.vacancyGroup}>
-                        <div className={Styles.groupHeader}>
-                            <div>
-                                <span className={Styles.groupIndex}>
-                                    02
-                                </span>
-
-                                <div>
-                                    <h3>Shift Work</h3>
-
-                                    <p>
-                                        Projects across Russia
-                                    </p>
-                                </div>
+                            <div className={Styles.team}>
+                                {groupVacancies.map((vacancy) => (
+                                    <Vacancy
+                                        key={vacancy.id}
+                                        header={vacancy.title}
+                                        title={vacancy.experience}
+                                        experience={vacancy.employment}
+                                        employmentType={vacancy.schedule}
+                                        onClick={() => openVacancy(vacancy.id)}
+                                    />
+                                ))}
                             </div>
-
-                            <span className={Styles.location}>
-                                Shift work
-                            </span>
                         </div>
-
-                        <div className={Styles.team}>
-                            {shiftVacancies.map((vacancy) => (
-                                <Vacancy
-                                    key={vacancy.id}
-                                    header={vacancy.title}
-                                    title={vacancy.experience}
-                                    experience={vacancy.employment}
-                                    employmentType={vacancy.schedule}
-                                    onClick={() =>
-                                        openVacancy(vacancy.id)
-                                    }
-                                />
-                            ))}
-                        </div>
-                    </div>
-                )}
+                    );
+                })}
             </section>
 
             {/* CTA */}
