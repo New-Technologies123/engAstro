@@ -22,7 +22,7 @@ export function animatedScrollTo(element: any, duration: number, header?: boolea
 
   const headerHeight = !header ? 80 : 0;
 
-  const start = window.pageYOffset;
+  const start = window.scrollY;
   const elemTypeof = typeof element === 'object' && typeof element.style === 'object' && typeof element.ownerDocument === 'object';
   const change = elemTypeof && element.nodeType === 1 ? element.getBoundingClientRect().top - headerHeight : element;
   let currentTime = 0;

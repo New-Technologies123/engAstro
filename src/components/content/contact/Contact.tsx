@@ -288,7 +288,7 @@ export const Contact = () => {
             <div className={Styles.mapContainer}>
               <iframe
                 src="https://yandex.ru/map-widget/v1/?um=constructor%3A7e310988bcfd232d57415d059b582e872e6f9b30a42d2aad2a15aa82885ad21f&source=constructor"
-                frameBorder="0"
+                style={{ border: 0 }}
                 allowFullScreen
                 aria-hidden="false"
                 tabIndex={0}

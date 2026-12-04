@@ -5,10 +5,11 @@ import { Footer } from "../../components/base/Footer";
 import { Content } from "../../components/base/Content";
 import { Dewaxing as ReDewaxingContent } from "../../components/content/services/Dewaxing";
 
-const description = "Сервисные услуги депарафинизации нефтяных скважин, депарафинизации нефтяных скважин, депарафинизация скважин";
+const title = "Oil Well Dewaxing Services | New Technologies";
+const description = "Oil well dewaxing services to remove asphaltene, resin and paraffin deposits using specialized equipment and trained personnel.";
 ---
 
-<Layout description={description}>
+<Layout title={title} description={description} lang="en">
   <Header pageType="services" client:load />
     <Content>
       <ReDewaxingContent client:load />

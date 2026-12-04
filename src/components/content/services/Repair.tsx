@@ -1,139 +1,544 @@
-import Styles from './services.module.scss'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import back from '../../../images/back.svg'
+
+import Styles from './service.module.scss'
+import { ServiceBreadcrumbs } from './ServiceBreadcrumbs'
+import { CategoryCarousel } from '../../ui/carousel/CategoryCarousel'
+import { ArrowUpRightIcon } from '../../ui/icon/ArrowUpRightIcon'
+
 import serves_1 from '../../../images/services/serves_12.png'
 
 import { BigPhoto } from '../../ui/big-photo/BigPhoto'
 import { BackToTop } from '../../ui/back-to-top/BackToTop'
 
+const ease = [0.22, 1, 0.36, 1] as const
+
 const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0 }
+  hidden: {
+    opacity: 0,
+    y: 28,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+  },
 }
 
-const listItems = (items: string[]) =>
-  items.map((item) => (
-    <motion.li
-      key={item}
-      variants={fadeUp}
-      transition={{ duration: 0.4 }}
-    >
-      {item}
-    </motion.li>
-  ))
+/*
+ * Актуальные сервисные услуги.
+ *
+ * Текущая страница:
+ * /services/repair/
+ *
+ * Поэтому здесь показываем остальные три страницы.
+ */
+const RELATED_ITEMS = [
+  {
+    number: '01',
+    title: 'Mobile well flow measurement',
+    text: 'Well flow measurements using mobile equipment at oilfield sites.',
+    href: '/services/metering/',
+  },
+  {
+    number: '02',
+    title: 'UOK-NKT maintenance',
+    text: 'Comprehensive maintenance of the UOK-NKT tubing cleaning unit, including checks of its main assemblies and systems.',
+    href: '/services/service/',
+  },
+  {
+    number: '03',
+    title: 'Well dewaxing',
+    text: 'Removal of paraffin deposits to restore normal well operation.',
+    href: '/services/dewaxing/',
+  },
+]
+
+const REPAIR_ITEMS = [
+  'Repair or replacement of the separation vessel',
+  'Repair or replacement of flanges and valves',
+  'Repair or replacement of the PSM well selector',
+  'Repair or replacement of the TOR 1-50 meter',
+  'Replacement of gate valves and piping',
+  'Restoration of the vessel bottom and shell',
+  'Replacement of the hydraulic drive and components',
+  'Electrical installation work',
+]
+
+const SERVICE_ITEMS = [
+  'Scheduled maintenance in accordance with operating instructions',
+  'Replacement of consumables',
+  'Diagnostics and test measurements',
+  'Issuing an equipment condition report',
+]
+
+const MODERNIZATION_ITEMS = [
+  'Upgrading to meet GOST R 8.1016-2022',
+  'Replacement of measuring instruments',
+  'Control cabinet upgrades',
+  'Software modifications',
+  'Equipment modernization',
+]
 
 export const Repair = () => {
   const [bigPhoto, setBigPhoto] = useState<string | null>(null)
 
-  const onBack = () => {
-    window.location.href = '/services'
+  const openPhoto = () => {
+    setBigPhoto(serves_1.src)
+  }
+
+  const handleImageKeyDown = (
+    event: React.KeyboardEvent<HTMLDivElement>,
+  ) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      openPhoto()
+    }
   }
 
   return (
-    <>
-      <button className={Styles.backButton} onClick={onBack}>
-        <img src={back.src} alt=""/>
-      </button>
-      <div className={Styles.wrapper}>
+    <main className={Styles.wrapper}>
 
-        {/* HERO */}
-        <motion.div className={Styles.hero} initial="hidden" animate="visible" variants={fadeUp}>
-          <div className={Styles.heroText}>
-            <h1>
-              Maintenance, overhaul services and technical upgrade of the «SPUTNIK» 
-              <span> AUTOMATED GROUP METERING SKID</span>
-            </h1>
-            <p>
-              We ensure safe and continuous operation of the automated group metering skid providing regular maintenance, 
-              overhaul services and technical upgrade in accordance with the up-to-date standards and GOST (Russian National Standard).
-            </p>
+
+
+      {/* =====================================================
+          HERO
+          ===================================================== */}
+
+      <section className={Styles.hero}>
+        <motion.div
+          className={Styles.heroContent}
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          transition={{
+            duration: 0.7,
+            ease,
+          }}
+        >
+          <ServiceBreadcrumbs current="AGZU repair" />
+          <div className={Styles.eyebrow}>
+            <span />
+            Maintenance services
           </div>
+
+          <span className={Styles.heroNumber}>
+            01
+          </span>
+          <h1>
+            Maintenance, overhaul and modernization of <em>automated group metering units (AGZU)</em>
+          </h1>
+          <p className={Styles.heroDescription}>
+            We keep AGZU equipment running reliably through regular maintenance, overhaul and modernization in accordance with modern standards and GOST requirements.
+          </p>
+
+          <div className={Styles.heroFacts}>
+            <div>
+              <strong>01</strong>
+              <span>Diagnostics</span>
+            </div>
+            <div>
+              <strong>02</strong>
+              <span>Repair</span>
+            </div>
+            <div>
+              <strong>03</strong>
+              <span>Modernization</span>
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div
+          className={Styles.heroVisual}
+          initial={{
+            opacity: 0,
+            y: 30,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            duration: 0.8,
+            delay: 0.1,
+            ease,
+          }}
+        >
           <div
             className={Styles.imageWrapper}
-            onClick={() => setBigPhoto(serves_1.src)}
+            onClick={openPhoto}
+            role="button"
+            tabIndex={0}
+            aria-label="Open equipment image"
+            onKeyDown={handleImageKeyDown}
           >
             <img
               src={serves_1.src}
-              alt="сервис"
+              alt="AGZU maintenance and repair"
               className={Styles.serviceImage}
             />
-            <div className={Styles.imageOverlay}>
-              <p>Increase</p>
+            <div className={Styles.imageOverlay} />
+            <div className={Styles.imageHint}>
+              <span>Enlarge</span>
             </div>
-          </div>          
+          </div>
+        </motion.div>
+      </section>
+
+
+      {/* =====================================================
+          WORKS
+          ===================================================== */}
+
+      <section className={Styles.worksSection}>
+        <motion.div
+          className={Styles.sectionHeading}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{
+            once: true,
+            amount: 0.2,
+          }}
+          variants={fadeUp}
+          transition={{
+            duration: 0.65,
+            ease,
+          }}
+        >
+          <div>
+            <span className={Styles.sectionLabel}>
+              SCOPE OF WORK
+            </span>
+            <h2>
+              What maintenance includes
+            </h2>
+          </div>
+          <p>
+            The scope of work depends on equipment condition and the requirements of each site.
+          </p>
         </motion.div>
 
-        {/* CARDS */}
-        <div className={Styles.grid}>
 
+        <div className={Styles.workList}>
+          {/* =================================================
+              КАПИТАЛЬНЫЙ РЕМОНТ
+              ================================================= */}
           <motion.div
-            className={Styles.card}
+            className={Styles.workRow}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{
+              once: true,
+              amount: 0.15,
+            }}
             variants={fadeUp}
+            transition={{
+              duration: 0.6,
+              ease,
+            }}
           >
-            <h3>Overhaul services</h3>
+            <div className={Styles.workTitle}>
+              <span>01</span>
+              <h3>
+                Overhaul
+              </h3>
+            </div>
             <ul>
-              {listItems([
-                'Repair of separation tanks, flanges, and pressure safety valves',
-                'Multi-stream switching manifold repair',
-                'Repair of 1–50 TOR flow meters',
-                'Replacement of flow rate controllers and process piping',
-                'Restoration of the Bottom and Casing',
-                'Replacement of hydraulic drives and completing parts',
-                'Electrical installation works'
-              ])}
+              {REPAIR_ITEMS.map((item) => (
+                <li key={item}>
+                  <span />
+                  {item}
+                </li>
+              ))}
             </ul>
           </motion.div>
 
+
+          {/* =================================================
+              ТЕХНИЧЕСКОЕ ОБСЛУЖИВАНИЕ
+              ================================================= */}
           <motion.div
-            className={Styles.card}
+            className={Styles.workRow}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{
+              once: true,
+              amount: 0.15,
+            }}
             variants={fadeUp}
+            transition={{
+              duration: 0.6,
+              delay: 0.08,
+              ease,
+            }}
           >
-            <h3>Maintenance</h3>
+            <div className={Styles.workTitle}>
+              <span>02</span>
+              <h3>
+                Maintenance
+              </h3>
+            </div>
             <ul>
-              {listItems([
-                'Performance of scheduled maintenance in accordance with the manual',
-                'Replacement of consumables',
-                'Diagnostics and test measurements',
-                'Issuance of a report on serviceability'
-              ])}
+              {SERVICE_ITEMS.map((item) => (
+                <li key={item}>
+                  <span />
+                  {item}
+                </li>
+              ))}
             </ul>
           </motion.div>
 
+
+          {/* =================================================
+              МОДЕРНИЗАЦИЯ
+              ================================================= */}
+
           <motion.div
-            className={Styles.card}
+            className={Styles.workRow}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{
+              once: true,
+              amount: 0.15,
+            }}
             variants={fadeUp}
+            transition={{
+              duration: 0.6,
+              delay: 0.16,
+              ease,
+            }}
           >
-            <h3>Technical upgrade</h3>
+            <div className={Styles.workTitle}>
+              <span>03</span>
+              <h3>
+                Equipment modernization
+              </h3>
+            </div>
             <ul>
-              {listItems([
-                'Bringing equipment into compliance with GOST R 8.1016 2022',
-                'Replacement of measuring instruments',
-                'Upgrading of control cabinets',
-                'Modification of software and hardware'
-              ])}
+              {MODERNIZATION_ITEMS.map((item) => (
+                <li key={item}>
+                  <span />
+                  {item}
+                </li>
+              ))}
             </ul>
           </motion.div>
         </div>
+      </section>
 
-        <BackToTop />
 
-        {bigPhoto && (
-          <BigPhoto
-            src={bigPhoto}
-            onClose={() => setBigPhoto(null)}
-          />
-        )}
-      </div>
-    </>
+      {/* =====================================================
+          RESULT
+          ===================================================== */}
+
+      <section className={Styles.resultSection}>
+        <motion.div
+          className={Styles.resultHeader}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{
+            once: true,
+            amount: 0.2,
+          }}
+          variants={fadeUp}
+          transition={{
+            duration: 0.65,
+            ease,
+          }}
+        >
+          <div>
+            <span className={Styles.sectionLabel}>
+              RESULTS
+            </span>
+            <h2>
+              Equipment ready for operation
+            </h2>
+          </div>          
+        </motion.div>
+
+
+        <div className={Styles.resultGrid}>
+          <motion.div
+            className={Styles.resultItem}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{
+              once: true,
+              amount: 0.2,
+            }}
+            variants={fadeUp}
+            transition={{
+              duration: 0.55,
+              ease,
+            }}
+          >
+            <span>01</span>
+            <h3>
+              Restored equipment
+            </h3>
+            <p>
+              We restore the performance of the main AGZU assemblies and systems.
+            </p>
+          </motion.div>
+
+          <motion.div
+            className={Styles.resultItem}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{
+              once: true,
+              amount: 0.2,
+            }}
+            variants={fadeUp}
+            transition={{
+              duration: 0.55,
+              delay: 0.08,
+              ease,
+            }}
+          >
+            <span>02</span>
+            <h3>
+              Compliance with requirements
+            </h3>
+            <p>
+              We carry out work in accordance with applicable regulations and standards.
+            </p>
+          </motion.div>
+
+          <motion.div
+            className={Styles.resultItem}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{
+              once: true,
+              amount: 0.2,
+            }}
+            variants={fadeUp}
+            transition={{
+              duration: 0.55,
+              delay: 0.16,
+              ease,
+            }}
+          >
+            <span>03</span>
+            <h3>
+              Operational readiness
+            </h3>
+            <p>
+              We perform the required equipment inspections, diagnostics and test measurements.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+
+      {/* =====================================================
+          RELATED SERVICES
+          ===================================================== */}
+
+      <section className={Styles.relatedSection}>
+        <motion.div
+          className={Styles.sectionHeading}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{
+            once: true,
+            amount: 0.2,
+          }}
+          variants={fadeUp}
+          transition={{
+            duration: 0.65,
+            ease,
+          }}
+        >
+
+          <div>
+            <span className={Styles.sectionLabel}>
+              SEE ALSO
+            </span>
+            <h2>
+              Other services
+            </h2>
+          </div>
+          <p>
+            Additional equipment maintenance and technical support services.
+          </p>
+        </motion.div>
+
+
+        <CategoryCarousel
+          labels={RELATED_ITEMS.map((item) => item.title)}
+          trackClassName={Styles.relatedList}
+          controlsClassName={Styles.relatedControls}
+          ariaLabel="Other services"
+          groupLabel="Select a service"
+        >
+          {RELATED_ITEMS.map((item) => (
+            <a key={item.href} href={item.href} className={Styles.relatedItem}>
+              <span className={Styles.relatedNumber}>{item.number}</span>
+              <div className={Styles.relatedContent}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+              <span className={Styles.relatedArrow}>
+                View service
+                <span className={Styles.relatedArrowIcon}><ArrowUpRightIcon /></span>
+              </span>
+            </a>
+          ))}
+        </CategoryCarousel>
+      </section>
+
+
+      {/* =====================================================
+          CTA
+          ===================================================== */}
+
+      <motion.section
+        className={Styles.cta}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{
+          once: true,
+          amount: 0.2,
+        }}
+        variants={fadeUp}
+        transition={{
+          duration: 0.7,
+          ease,
+        }}
+      >
+
+        <div>
+          <span className={Styles.ctaLabel}>
+            SERVICE AND TECHNICAL SUPPORT
+          </span>
+
+          <h2>
+            Need diagnostics
+            <br />
+            or an AGZU upgrade?
+          </h2>
+
+          <p>
+            Describe your requirements. Specialists at New Technologies will help define the scope of work.
+          </p>
+
+        </div>
+
+        <a href="/contact/" className={Styles.ctaButton}>
+          Discuss your requirements
+        </a>
+
+      </motion.section>
+
+      <BackToTop />
+
+      {bigPhoto && (
+        <BigPhoto
+          src={bigPhoto}
+          onClose={() => setBigPhoto(null)}
+        />
+      )}
+    </main>
   )
 }

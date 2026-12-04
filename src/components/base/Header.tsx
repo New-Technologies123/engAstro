@@ -826,24 +826,6 @@ export const Header = ({
   };
 
   /* =====================================================
-     CART
-  ===================================================== */
-
-  const goToBasket = () => {
-    closeMobileMenu();
-
-    if (typeof window === 'undefined') {
-      return;
-    }
-
-    window.dispatchEvent(
-      new CustomEvent(
-        'toggleGlobalCart',
-      ),
-    );
-  };
-
-  /* =====================================================
      ESCAPE
   ===================================================== */
 

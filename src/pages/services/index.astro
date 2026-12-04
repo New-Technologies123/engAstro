@@ -5,11 +5,11 @@ import { Footer } from "../../components/base/Footer";
 import { Content } from "../../components/base/Content";
 import { Services as ServicesContent } from "../../components/content/services/Services";
 
-const description =
-  "«New Technologies» Engineering and Production Enterprise LLC  extensive experience in providing services for the repair of oilfield equipment, as well as well dewaxing and flow rate measurement.";
+const title = "Oilfield Services | New Technologies";
+const description = "New Technologies provides oilfield equipment maintenance, repair and modernization, oil well dewaxing and mobile well flow measurement.";
 ---
 
-<Layout description={description}>
+<Layout title={title} description={description} lang="en">
   <Header pageType="services" client:load />
     <Content>
       <ServicesContent client:load />

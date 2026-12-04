@@ -112,10 +112,10 @@ export const menuData = [
         url: '/services/',
         pageType: 'services',
         children: [
-            { title: 'Maintenance, overhaul services and technical upgrade of the «SPUTNIK» Automated group metering skid', url: '/services/repair', },
-            { title: 'Well flow rate measurement with a mobile metering skid', url: '/services/metering' },
-            { title: 'Tubing String Clarifier Maintenance', url: '/services/service' },
-            { title: 'Oil Well Dewaxing Services', url: '/services/dewaxing' },
+            { title: 'AGZU maintenance, overhaul and modernization', url: '/services/repair', },
+            { title: 'Mobile well flow measurement', url: '/services/metering' },
+            { title: 'UOK-NKT tubing cleaning unit maintenance', url: '/services/service' },
+            { title: 'Oil well dewaxing services', url: '/services/dewaxing' },
         ],
     },
 ];

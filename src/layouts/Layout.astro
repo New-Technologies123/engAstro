@@ -4,12 +4,13 @@ import { QuestionEntry } from '../components/ui/question-form/QuestionEntry';
 import CookieBanner from '../components/ui/CookieBanner.astro';
 
 const {
+  lang = 'ru',
   title = 'Engineering and Production Enterprise «New Technologies» LLC',
   description = '«New Technologies» Engineering and Production Enterprise LLC is a dynamically developing company providing a wide range of services to enterprises in the fuel and energy industry',
   keywords = 'LLC IPP "New Technologies", oil equipment, oil well equipment, oil equipment Ufa'
 } = Astro.props;
 ---
-<html lang="ru">
+<html lang={lang}>
   <head>
 
     <!-- Кодировка должна быть ПЕРВОЙ -->
@@ -18,7 +19,7 @@ const {
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
     <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
+    <script is:inline>
       (function(m,e,t,r,i,k,a){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)}
         m[i].l=1*new Date()

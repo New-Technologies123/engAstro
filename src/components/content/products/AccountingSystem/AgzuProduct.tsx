@@ -47,6 +47,7 @@ const process = [
 export const AgzuProduct = ({ configuration }: { configuration: keyof typeof configurations }) => {
   const [bigPhoto, setBigPhoto] = useState(false);
   const item = configurations[configuration];
+  const features: ReadonlyArray<{ title: string; text: string }> = item.features;
   const related = configurations[item.related];
   const fileName = `agzu_${configuration}.docx`;
   const documentHref = `/survey/${fileName}`;
@@ -94,7 +95,7 @@ export const AgzuProduct = ({ configuration }: { configuration: keyof typeof con
               </div>
             </div>
             <div className={Styles.purposeGrid}>
-              {item.features.map((feature, index) => (
+              {features.map((feature, index) => (
                 <article className={Styles.purposeCard} key={feature.title}>
                   <span className={Styles.cardNumber}>{String(index + 1).padStart(2, '0')}</span>
                   <h3>{feature.title}</h3>

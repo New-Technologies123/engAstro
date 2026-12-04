@@ -7,7 +7,7 @@ type TProps = {
   onClick?: () => void;
 };
 
-export const Card = ({ imgSrc, title, header, onClick }: TProps) => {
+export const Card = ({ imgSrc, title, onClick }: TProps) => {
   
   return (
     <div className={Styles.employeeCardWrapper}>

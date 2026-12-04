@@ -324,17 +324,6 @@ export const Documents = () => {
   };
 
   // ============================================================
-  // Close search
-  // ============================================================
-
-  const handleSearchClose = () => {
-    if (!search) {
-      setSearch('');
-      setIsSearchOpen(false);
-    }
-  };
-
-  // ============================================================
   // Close search when clicking outside
   // ============================================================
 
@@ -457,7 +446,7 @@ export const Documents = () => {
 
             const absoluteTop =
               rect.top +
-              window.pageYOffset -
+              window.scrollY -
               headerHeight;
 
             window.scrollTo({
@@ -567,7 +556,7 @@ export const Documents = () => {
 
       const absoluteTop =
         rect.top +
-        window.pageYOffset -
+        window.scrollY -
         headerHeight;
 
       window.scrollTo({
