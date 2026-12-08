@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
+import { createContext, forwardRef, useCallback, useContext, useEffect, useId, useRef, useState } from 'react';
+import type { CSSProperties, KeyboardEvent, PointerEvent, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { AnimatePresence, motion, usePresence, useReducedMotion } from 'framer-motion';
 import Styles from './news.module.scss';
 import { Gallery } from '../../ui/gallery/Gallery';
 import { BackToTop } from '../../ui/back-to-top/BackToTop';
@@ -29,13 +30,113 @@ const ArrowUpRight = () => (
   </svg>
 );
 
+const ALL_NEWS_INITIAL_COUNT = 4;
 const MOBILE_INITIAL_COUNT = 2;
-const DESKTOP_INITIAL_COUNT = 4;
+const CATEGORY_INITIAL_COUNT = 3;
 const MOBILE_PAGE_SIZE = 2;
 const DESKTOP_PAGE_SIZE = 3;
+const LIST_RESIZE_DURATION = 0.3;
+
+function getInitialCount(category: string, isMobile: boolean) {
+  if (isMobile && (category === 'All' || category === 'Exhibition')) return MOBILE_INITIAL_COUNT;
+  return category === 'All' ? ALL_NEWS_INITIAL_COUNT : CATEGORY_INITIAL_COUNT;
+}
 
 function newsWord(count: number) {
   return count === 1 ? 'article' : 'articles';
+}
+
+async function preloadNewsPhotos(news: TNewsItem[], photoIds: Record<number, number>) {
+  await Promise.all(news.map(async (item) => {
+    const photo = item.photos.find((photo) => photo.id === photoIds[item.id]) ?? item.photos[0];
+    if (!photo) return;
+    const image = new Image();
+    image.src = photo.src;
+    // Decode before revealing the card; a failed photo must not block navigation.
+    await image.decode().catch(() => undefined);
+  }));
+}
+
+const NewsHeightExitContext = createContext<((remove: () => void) => () => void) | null>(null);
+
+type AnimatedNewsContentProps = {
+  children: ReactNode;
+  animateHeight?: boolean;
+  clipMargin?: number;
+  duration?: number;
+  ease?: [number, number, number, number];
+  onResizeProgress?: (progress: number) => void;
+  onResizeComplete?: () => void;
+};
+
+function AnimatedNewsContent({ children, animateHeight = true, clipMargin = 32, duration = LIST_RESIZE_DURATION, ease = [0.2, 0.8, 0.2, 1], onResizeProgress, onResizeComplete }: AnimatedNewsContentProps) {
+  const reduceMotion = useReducedMotion();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState<number | null>(null);
+  const pendingRemovals = useRef(new Set<() => void>());
+  const resizeRange = useRef<{ from: number; to: number } | null>(null);
+
+  const finishRemovals = useCallback(() => {
+    const container = containerRef.current;
+    const content = contentRef.current;
+    if (!container || !content) return;
+    // Ignore completion of an older animation if a new resize is pending.
+    if (Math.abs(container.getBoundingClientRect().height - content.getBoundingClientRect().height) > 1) return;
+    onResizeProgress?.(1);
+    onResizeComplete?.();
+    const removals = [...pendingRemovals.current];
+    pendingRemovals.current.clear();
+    removals.forEach((remove) => remove());
+  }, [onResizeProgress, onResizeComplete]);
+
+  const waitForHeight = useCallback((remove: () => void) => {
+    pendingRemovals.current.add(remove);
+    // Also cover removals that do not change the height of a grid row.
+    const frame = requestAnimationFrame(finishRemovals);
+    return () => {
+      cancelAnimationFrame(frame);
+      pendingRemovals.current.delete(remove);
+    };
+  }, [finishRemovals]);
+
+  useEffect(() => {
+    const content = contentRef.current;
+    if (!content) return;
+    setHeight(content.getBoundingClientRect().height);
+    // Keep this container mounted across categories so every content change,
+    // including the controls below the grid, animates from the current height.
+    const observer = new ResizeObserver(([entry]) => {
+      resizeRange.current = {
+        from: containerRef.current?.getBoundingClientRect().height ?? entry.contentRect.height,
+        to: entry.contentRect.height,
+      };
+      setHeight(entry.contentRect.height);
+    });
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <motion.div
+      ref={containerRef}
+      initial={false}
+      animate={{ height: animateHeight ? height ?? 'auto' : 'auto' }}
+      transition={{ duration: reduceMotion || !animateHeight ? 0 : duration, ease }}
+      onUpdate={(latest) => {
+        const range = resizeRange.current;
+        if (!range || range.from === range.to || typeof latest.height !== 'number') return;
+        const progress = (latest.height - range.from) / (range.to - range.from);
+        onResizeProgress?.(Math.max(0, Math.min(1, progress)));
+      }}
+      onAnimationComplete={finishRemovals}
+      style={{ overflow: 'clip', overflowClipMargin: `${clipMargin}px` }}
+    >
+      <NewsHeightExitContext.Provider value={waitForHeight}>
+        <div ref={contentRef} style={{ display: 'flow-root' }}>{children}</div>
+      </NewsHeightExitContext.Provider>
+    </motion.div>
+  );
 }
 
 type NewsCardProps = {
@@ -44,11 +145,31 @@ type NewsCardProps = {
   photoId?: number;
   onPhotoChange: (photoId: number) => void;
   featured?: boolean;
+  animateOnMount?: boolean;
 };
 
-function NewsCard({ news, onOpen, photoId, onPhotoChange, featured = false }: NewsCardProps) {
+const NewsCard = forwardRef<HTMLElement, NewsCardProps>(function NewsCard({ news, onOpen, photoId, onPhotoChange, featured = false, animateOnMount = false }, ref) {
+  const reduceMotion = useReducedMotion();
+  const [isPresent, safeToRemove] = usePresence();
+  const waitForHeight = useContext(NewsHeightExitContext);
+
+  useEffect(() => {
+    if (isPresent || !safeToRemove) return;
+    if (reduceMotion || !waitForHeight) {
+      safeToRemove();
+      return;
+    }
+    return waitForHeight(safeToRemove);
+  }, [isPresent, safeToRemove, reduceMotion, waitForHeight]);
+
   return (
-    <article className={`${Styles.newsItem} ${featured ? Styles.featured : ''}`}>
+    <motion.article
+      ref={ref}
+      className={`${Styles.newsItem} ${featured ? Styles.featured : ''}`}
+      initial={animateOnMount && !reduceMotion ? { opacity: 0 } : false}
+      animate={{ opacity: 1, pointerEvents: isPresent ? 'auto' : 'none' }}
+      transition={{ duration: reduceMotion ? 0 : 0.24 }}
+    >
       {news.photos.length > 0 ? (
         <div className={Styles.cardMedia}>
           <Gallery
@@ -58,7 +179,7 @@ function NewsCard({ news, onOpen, photoId, onPhotoChange, featured = false }: Ne
             onPhotoChange={onPhotoChange}
             onImageClick={(trigger) => onOpen(news, trigger)}
             imageLabel={news.title}
-            loading={featured ? 'eager' : 'lazy'}
+            loading="eager"
           />
         </div>
       ) : (
@@ -102,9 +223,9 @@ function NewsCard({ news, onOpen, photoId, onPhotoChange, featured = false }: Ne
           Read article <span aria-hidden="true"><ArrowUpRight /></span>
         </button>
       </div>
-    </article>
+    </motion.article>
   );
-}
+});
 
 type NewsDialogProps = {
   news: TNewsItem;
@@ -320,27 +441,45 @@ function NewsDialog({ news, newsIndex, newsTotal, onNavigate, onClose, returnFoc
 }
 
 export const News = () => {
+  const reduceMotion = useReducedMotion();
   const [activeFilter, setActiveFilter] = useState('All');
   const [isMobile, setIsMobile] = useState(true);
   const [visibleCount, setVisibleCount] = useState(MOBILE_INITIAL_COUNT);
   const [selectedNews, setSelectedNews] = useState<TNewsItem | null>(null);
   const [returnFocusTo, setReturnFocusTo] = useState<HTMLElement | null>(null);
   const [photoIds, setPhotoIds] = useState<Record<number, number>>({});
-  const titleRef = useRef<HTMLDivElement>(null);
+  const listStartRef = useRef<HTMLDivElement>(null);
+  const loadRequestRef = useRef(0);
+  const [isLoadingCards, setIsLoadingCards] = useState(false);
+  const [animateCategoryHeight, setAnimateCategoryHeight] = useState(true);
+  const [collapseScroll, setCollapseScroll] = useState<{ requestId: number; from: number; to: number } | null>(null);
+
+  useEffect(() => {
+    if (!collapseScroll) return;
+    const rootStyle = document.documentElement.style;
+    const previousAnchor = rootStyle.overflowAnchor;
+    rootStyle.overflowAnchor = 'none';
+    return () => { rootStyle.overflowAnchor = previousAnchor; };
+  }, [collapseScroll]);
+
+  useEffect(() => () => { loadRequestRef.current += 1; }, []);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 700px)');
     const updateLayout = () => {
+      loadRequestRef.current += 1;
+      setCollapseScroll(null);
+      setIsLoadingCards(false);
       const mobile = mediaQuery.matches;
       setIsMobile(mobile);
-      setVisibleCount(mobile ? MOBILE_INITIAL_COUNT : DESKTOP_INITIAL_COUNT);
+      setVisibleCount(getInitialCount(activeFilter, mobile));
     };
     updateLayout();
     mediaQuery.addEventListener('change', updateLayout);
     return () => mediaQuery.removeEventListener('change', updateLayout);
-  }, []);
+  }, [activeFilter]);
 
-  const initialCount = isMobile ? MOBILE_INITIAL_COUNT : DESKTOP_INITIAL_COUNT;
+  const initialCount = getInitialCount(activeFilter, isMobile);
   const pageSize = isMobile ? MOBILE_PAGE_SIZE : DESKTOP_PAGE_SIZE;
 
   const filteredNews = activeFilter === 'All'
@@ -368,21 +507,61 @@ export const News = () => {
     if (nextNews) setSelectedNews(nextNews);
   };
 
-  const handleFilterChange = (category: string) => {
+  const handleFilterChange = async (category: string) => {
+    const requestId = ++loadRequestRef.current;
+    setCollapseScroll(null);
+    setIsLoadingCards(true);
+    const nextNews = category === 'All' ? NEWS_DATA : NEWS_DATA.filter((news) => news.category === category);
+    await preloadNewsPhotos(nextNews.slice(0, getInitialCount(category, isMobile)), photoIds);
+    if (requestId !== loadRequestRef.current) return;
+    setAnimateCategoryHeight(true);
     setActiveFilter(category);
-    setVisibleCount(initialCount);
+    setVisibleCount(getInitialCount(category, isMobile));
     setSelectedNews(null);
+    setIsLoadingCards(false);
+  };
+
+  const handleShowMore = async () => {
+    const requestId = ++loadRequestRef.current;
+    setCollapseScroll(null);
+    const nextCount = Math.min(visibleCount + pageSize, filteredNews.length);
+    setIsLoadingCards(true);
+    await preloadNewsPhotos(filteredNews.slice(visibleCount, nextCount), photoIds);
+    if (requestId !== loadRequestRef.current) return;
+    setAnimateCategoryHeight(false);
+    setVisibleCount(nextCount);
+    setIsLoadingCards(false);
   };
 
   const handleCollapse = () => {
+    const requestId = ++loadRequestRef.current;
+    setIsLoadingCards(false);
+    setAnimateCategoryHeight(false);
     setVisibleCount(initialCount);
-    requestAnimationFrame(() => titleRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    const listStart = listStartRef.current;
+    if (listStart) {
+      const target = Math.max(0, Math.min(
+        window.scrollY + listStart.getBoundingClientRect().top - 100,
+        document.documentElement.scrollHeight - window.innerHeight,
+      ));
+      setCollapseScroll({ requestId, from: window.scrollY, to: target });
+    }
   };
+
+  const syncCollapseScroll = useCallback((progress: number) => {
+    if (!collapseScroll || collapseScroll.requestId !== loadRequestRef.current) return;
+    const top = collapseScroll.from + (collapseScroll.to - collapseScroll.from) * progress;
+    window.scrollTo({ top, behavior: 'instant' });
+  }, [collapseScroll]);
+
+  const finishCollapseScroll = useCallback(() => {
+    if (collapseScroll?.requestId === loadRequestRef.current) setCollapseScroll(null);
+  }, [collapseScroll]);
 
   return (
     <>
-      <section className={Styles.newsPage} aria-label="Company news">
-        <div ref={titleRef} className={Styles.pageHeader}>
+      <section className={Styles.newsPage} aria-label="Company news" aria-busy={isLoadingCards}>
+        <div className={Styles.pageHeader}>
           <div className={Styles.headerCopy}>
             <span className={Styles.eyebrow}>Company life <span aria-hidden="true">/</span> News</span>
             <h1>News and events</h1>
@@ -395,7 +574,7 @@ export const News = () => {
           </div>
         </div>
 
-        <div className={Styles.toolbar}>
+        <div ref={listStartRef} className={Styles.toolbar}>
           <div className={Styles.filtersWrap}>
             <div
               className={Styles.filters}
@@ -428,41 +607,64 @@ export const News = () => {
           </div>
         </div>
 
-        {visibleNews.length > 0 ? (
-          <div className={Styles.newsContent}>
-            {visibleNews.map((news, index) => (
-              <NewsCard
-                key={news.id}
-                news={news}
-                featured={index === 0 && activeFilter === 'All'}
-                onOpen={openNews}
-                photoId={photoIds[news.id]}
-                onPhotoChange={(photoId) => updatePhotoId(news.id, photoId)}
-              />
-            ))}
-          </div>
-        ) : (
-          <p className={Styles.emptyState}>There are no articles in this category yet.</p>
-        )}
+        <AnimatedNewsContent animateHeight={animateCategoryHeight}>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeFilter}
+              initial={{ opacity: reduceMotion ? 1 : 0 }}
+              animate={{ opacity: 1, transition: { duration: reduceMotion ? 0 : 0.18 } }}
+              exit={{ opacity: reduceMotion ? 1 : 0, transition: { duration: reduceMotion ? 0 : 0.12 } }}
+            >
+              {visibleNews.length > 0 ? (
+                <AnimatedNewsContent
+                  clipMargin={0}
+                  duration={collapseScroll ? 0.65 : LIST_RESIZE_DURATION}
+                  ease={collapseScroll ? [0.4, 0, 0.2, 1] : undefined}
+                  onResizeProgress={collapseScroll ? syncCollapseScroll : undefined}
+                  onResizeComplete={collapseScroll ? finishCollapseScroll : undefined}
+                >
+                  <div className={Styles.newsContent} style={{ position: 'relative' }}>
+                    <AnimatePresence initial={false} mode="popLayout">
+                      {visibleNews.map((news, index) => (
+                        <NewsCard
+                          key={news.id}
+                          news={news}
+                          featured={index === 0 && activeFilter === 'All'}
+                          animateOnMount={index >= initialCount}
+                          onOpen={openNews}
+                          photoId={photoIds[news.id]}
+                          onPhotoChange={(photoId) => updatePhotoId(news.id, photoId)}
+                        />
+                      ))}
+                    </AnimatePresence>
+                  </div>
+                </AnimatedNewsContent>
+              ) : (
+                <p className={Styles.emptyState}>There are no articles in this category yet.</p>
+              )}
 
-        {(hasMoreNews || canCollapse) && (
-          <div className={Styles.controlsContainer}>
-            {hasMoreNews && (
-              <button
-                type="button"
-                className={Styles.showMoreBtn}
-                onClick={() => setVisibleCount((count) => Math.min(count + pageSize, filteredNews.length))}
-              >
-                Show more <span aria-hidden="true">↓</span>
-              </button>
-            )}
-            {canCollapse && (
-              <button type="button" className={Styles.hideBtn} onClick={handleCollapse}>
-                Show less ↑
-              </button>
-            )}
-          </div>
-        )}
+              {(hasMoreNews || canCollapse) && (
+                <div className={Styles.controlsContainer}>
+                  {hasMoreNews && (
+                    <button
+                      type="button"
+                      className={Styles.showMoreBtn}
+                      onClick={handleShowMore}
+                      disabled={isLoadingCards}
+                    >
+                      {isLoadingCards ? 'Loading…' : 'Show more'} <span aria-hidden="true">↓</span>
+                    </button>
+                  )}
+                  {canCollapse && (
+                    <button type="button" className={Styles.hideBtn} onClick={handleCollapse}>
+                      Show less ↑
+                    </button>
+                  )}
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </AnimatedNewsContent>
       </section>
 
       <BackToTop />

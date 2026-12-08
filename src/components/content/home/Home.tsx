@@ -1,75 +1,75 @@
 import { memo, useCallback, useEffect } from 'react';
-
 import Styles from './home.module.scss';
+import { NEWS_DATA } from '../news/newsData';
+
+function ArrowUpRight() {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      width="1em"
+      height="1em"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      style={{ verticalAlign: '-0.1em' }}
+    >
+      <path d="M5 15 15 5M6 5h9v9" />
+    </svg>
+  );
+}
 
 const LOGOS = [
-  '/images/home/ros.jpg',
-  '/images/home/gas.png',
+  '/images/home/ros.webp',
+  '/images/home/gas.webp',
   '/images/home/nnk.webp',
-  '/images/home/ink.png',
+  '/images/home/ink.webp',
   '/images/home/sur.webp',
-  '/images/home/tat.png',
-  '/images/home/bel.png',
+  '/images/home/tat.webp',
+  '/images/home/bel.webp',
   '/images/home/cas.webp',
-  '/images/home/luc.png',
+  '/images/home/luc.webp',
   '/images/home/luc_ysb.webp',
-];
-
-const ADVANTAGES = [
-  {
-    number: '01',
-    title: 'Engineering expertise',
-    text: 'We develop solutions based on real operating conditions and industry requirements.',
-  },
-  {
-    number: '02',
-    title: 'Full project cycle',
-    text: 'Engineering, manufacturing, delivery and support are integrated into a single system.',
-  },
-  {
-    number: '03',
-    title: 'Geographic reach',
-    text: 'We work with customers across Russia and the CIS, arranging deliveries to challenging regions.',
-  },
-  {
-    number: '04',
-    title: 'Responsibility',
-    text: 'We control quality at every stage — from the technical specification to commissioning.',
-  },
 ];
 
 const FAQ = [
   {
-    question: 'What solutions do we supply?',
-    answer:
-      'Equipment and integrated technical solutions for the oil and gas industry. We select the configuration according to the specific task, operating conditions and customer requirements.',
-    link: '/products',
-    linkText: 'Explore our products',
-  },
-  {
-    question: 'What services are available to customers?',
-    answer:
-      'Engineering, technical consulting, equipment supply, service support and other services related to equipment operation.',
-    link: '/services',
-    linkText: 'View our services',
-  },
-  {
-    question: 'Which regions do you deliver to?',
-    answer:
-      'We usually arrange deliveries across Russia and the CIS countries, but the specific project geography is determined individually based on the facility location and logistics requirements.',
-    link: '/contact',
-    linkText: 'Discuss your project',
-  },
-  {
     question: 'Where can I find technical documentation?',
     answer:
-      'Key documents, catalogues and technical materials are available in the dedicated documentation section of the website.',
+      'Catalogs and technical materials are available in the Documents section. If you cannot find the file you need, contact us to request it.',
     link: '/documents',
-    linkText: 'Open documentation',
+    linkText: 'View documents',
+  },
+  {
+    question: 'How do I select equipment for my facility?',
+    answer:
+      'Describe your process requirements and operating conditions so we can discuss the right equipment configuration for your facility.',
+    link: '/contact',
+    linkText: 'Send an inquiry',
+  },
+  {
+    question: 'Which regions do you supply?',
+    answer:
+      'We supply equipment across Russia and the CIS. Delivery arrangements are determined for each project based on the site and logistics requirements.',
+    link: '/contact',
+    linkText: 'Discuss a project',
+  },
+  {
+    question: 'Can we discuss a custom solution?',
+    answer:
+      'Yes. Use our Contacts page to describe your facility and equipment requirements so we can begin a technical discussion.',
+    link: '/contact',
+    linkText: 'Contact us',
   },
 ];
 
 export const Home = memo(() => {
+  const latestNews = NEWS_DATA[0];
+  const latestNewsPhoto = latestNews?.photos[0];
+
   const handleNavigation = useCallback((path: string) => {
     window.location.href = path;
   }, []);
@@ -131,7 +131,7 @@ export const Home = memo(() => {
           >
             <div className={Styles.heroEyebrow}>
               <span className={Styles.liveDot} />
-              <span>"New Technologies" EPE LLC</span>
+              <span>“New Technologies” EPE LLC</span>
               <i />
             </div>
 
@@ -140,14 +140,12 @@ export const Home = memo(() => {
                 Engineering
                 <br />
                 solutions
-                <strong>for the oil & gas industry</strong>
+                <strong>for the oil and gas industry</strong>
               </h1>
             </div>
 
             <p className={Styles.heroDescription}>
-              We design, manufacture and supply equipment
-              for oil and gas production, processing
-              and transportation processes.
+              We design, manufacture and supply equipment for hydrocarbon production, treatment and transportation.
             </p>
 
             <div className={Styles.heroActions}>
@@ -157,8 +155,12 @@ export const Home = memo(() => {
                 onClick={() => handleScrollTo('directions')}
               >
                 <span>Explore solutions</span>
-                <b>↗</b>
+                <b><ArrowUpRight /></b>
               </button>
+
+              <a className={Styles.heroSecondary} href="/contact">
+                Discuss a project <span aria-hidden="true"><ArrowUpRight /></span>
+              </a>
             </div>
 
             <div className={Styles.heroStats}>
@@ -169,7 +171,7 @@ export const Home = memo(() => {
 
               <div>
                 <strong>80+</strong>
-                <span>delivery cities</span>
+                <span>cities supplied</span>
               </div>
 
               <div>
@@ -185,14 +187,14 @@ export const Home = memo(() => {
             <div className={Styles.heroImageFrame}>
               <img
                 src="/images/home/product.webp"
-                alt="Oil and gas industry equipment"
+                alt="Oil and gas equipment"
                 className={Styles.heroImage}
               />
 
               <div className={Styles.heroImageShade} />
 
               <div className={Styles.heroCoordinates}>
-                <span>NT / 2026</span>
+                <span>NT/ 2026</span>
                 <span>Ufa / Russia</span>
               </div>
 
@@ -205,7 +207,7 @@ export const Home = memo(() => {
                 <span>Full project cycle</span>
 
                 <strong>
-                  From concept
+                  From requirements
                   <br />
                   to delivery
                 </strong>
@@ -215,7 +217,7 @@ export const Home = memo(() => {
                 </div>
 
                 <small>
-                  Engineering · manufacturing · service
+                  Design · manufacturing · service
                 </small>
               </div>
             </div>
@@ -232,7 +234,7 @@ export const Home = memo(() => {
           <div>
             <span>ENGINEERING</span>
             <span>MANUFACTURING</span>
-            <span>DELIVERY</span>
+            <span>SUPPLY</span>
             <span>SERVICE</span>
           </div>
         </div>
@@ -258,22 +260,17 @@ export const Home = memo(() => {
             <div>
               <h2 className={Styles.sectionTitle}>
                 Technology that delivers
-                <em>results.</em>
+                <em> results.</em>
               </h2>
             </div>
 
             <div className={Styles.aboutMain}>
               <p className={Styles.aboutLead}>
-                "New Technologies" EPE LLC is a Russian engineering
-                company specializing in technical solutions
-                for the oil and gas industry.
+                “New Technologies” EPE LLC is a Russian engineering company specializing in technical solutions for the oil and gas industry.
               </p>
 
               <p>
-                We combine engineering expertise, manufacturing,
-                equipment supply and service to provide our customers
-                not simply with individual products, but with complete
-                solutions tailored to specific operational requirements.
+                Our developments include automated group metering skids and well production measurement solutions. We select equipment to meet the requirements of each facility.
               </p>
 
               <button
@@ -281,33 +278,18 @@ export const Home = memo(() => {
                 className={Styles.modernButton}
                 onClick={() => handleNavigation('/about')}
               >
-                <span>More about the company</span>
-                <b>↗</b>
+                <span>More about us</span>
+                <b><ArrowUpRight /></b>
               </button>
             </div>
           </div>
 
           <div className={Styles.aboutBottom}>
-            <div className={Styles.experience}>
-              <div className={Styles.experience_number}>
-                <span>Over</span>
-                <strong>20</strong>
-              </div>
-
-              <div>
-                <span>PRACTICAL EXPERIENCE</span>
-
-                <b>
-                  years of experience
-                  <br />
-                  in the industry
-                </b>
-
-                <p>
-                  We work where precision,
-                  reliability and predictable results matter.
-                </p>
-              </div>
+            <div className={Styles.aboutSideText}>
+              <span>PRACTICAL EXPERIENCE</span>
+              <p>
+                We work where precision, reliability and predictable results matter.
+              </p>
             </div>
 
             <button
@@ -318,63 +300,58 @@ export const Home = memo(() => {
               <div>
                 <span>CAREERS</span>
                 <strong>
-                  Create solutions
+                  Develop solutions
                   <br />
                   with us
                 </strong>
               </div>
 
-              <b>↗</b>
+              <b><ArrowUpRight /></b>
             </button>
           </div>
 
-          <div className={Styles.capabilities}>
+          <div id="directions" className={Styles.capabilities}>
             <div className={Styles.capabilitiesHeader}>
               <span>WHAT WE DO</span>
 
               <p>
-                We combine engineering development,
-                manufacturing and technical support
-                within a single project cycle.
+                Explore our products and technical services.
               </p>
             </div>
 
             <div className={Styles.capabilityGrid}>
               {[
-                [
-                  '01',
-                  'Production equipment',
-                  'Technical solutions for production facilities and oil and gas operations.',
-                ],
-                [
-                  '02',
-                  'Processing equipment',
-                  'Equipment and solutions for oil and gas processing operations.',
-                ],
-                [
-                  '03',
-                  'Transportation equipment',
-                  'Solutions for hydrocarbon transportation and facility operations.',
-                ],
-                [
-                  '04',
-                  'Service solutions',
-                  'Technical support and maintenance throughout the equipment lifecycle.',
-                ],
-              ].map(([number, title, text]) => (
-                <article
+                {
+                  number: '01',
+                  title: 'Products',
+                  text: 'Equipment for hydrocarbon production, treatment and transportation.',
+                  href: '/products',
+                  image: '/images/home/product.webp',
+                },
+                {
+                  number: '02',
+                  title: 'Technical services',
+                  text: 'Technical assistance and equipment support throughout the lifecycle.',
+                  href: '/services',
+                  image: '/images/home/services.webp',
+                },
+              ].map(({ number, title, text, href, image }) => (
+                <a
                   className={Styles.capability}
                   key={number}
+                  href={href}
                 >
-                  <span>{number}</span>
+                  <div className={Styles.capabilityMedia}>
+                    <img src={image} alt="" loading="lazy" />
+                    <span>{number}</span>
+                    <b aria-hidden="true"><ArrowUpRight /></b>
+                  </div>
 
-                  <div>
+                  <div className={Styles.capabilityBody}>
                     <strong>{title}</strong>
                     <p>{text}</p>
                   </div>
-
-                  <b>↗</b>
-                </article>
+                </a>
               ))}
             </div>
           </div>
@@ -392,18 +369,17 @@ export const Home = memo(() => {
             <div>
               <div className={Styles.kicker}>
                 <span>03</span>
-                <b>Geography</b>
+                <b>Our reach</b>
               </div>
 
               <h2 className={Styles.sectionTitle}>
-                We work wherever
-                <em>solutions are needed.</em>
+                Working wherever you need
+                <em> solutions.</em>
               </h2>
             </div>
 
             <p>
-              We arrange equipment and technical solution
-              deliveries across Russia and the CIS countries.
+              We supply equipment and technical solutions across Russia and the CIS.
             </p>
           </div>
 
@@ -411,16 +387,6 @@ export const Home = memo(() => {
             <div className={Styles.mapSide}>
 
               <div className={Styles.mapStats}>
-                <div>
-                  <strong>80+</strong>
-                  <span>cities</span>
-                </div>
-
-                <div>
-                  <strong>12+</strong>
-                  <span>countries</span>
-                </div>
-
                 <div>
                   <strong>200+</strong>
                   <span>projects</span>
@@ -432,190 +398,21 @@ export const Home = memo(() => {
                 className={Styles.modernButton}
                 onClick={() => handleNavigation('/contact')}
               >
-                <span>Discuss a delivery</span>
+                <span>Discuss delivery</span>
                 <b>→</b>
               </button>
             </div>
 
             <div className={Styles.mapFrame}>
               <img
-                src="/images/home/map.png"
+                src="/images/home/map.webp"
                 alt="Delivery geography across Russia and the CIS"
+                width="1920"
+                height="1080"
                 loading="lazy"
                 className={Styles.map}
               />
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* DIRECTIONS */}
-
-      <section
-        id="directions"
-        className={`${Styles.section} ${Styles.solutionsSection} ${Styles.animateOnScroll}`}
-      >
-        <div className={Styles.container}>
-
-          <div className={Styles.solutionsHeader}>
-            <div>
-              <div className={Styles.kicker}>
-                <span>04</span>
-                <b>Solutions</b>
-              </div>
-
-              <h2 className={Styles.sectionTitle}>
-                From equipment manufacturing to
-                <em>project delivery.</em>
-              </h2>
-            </div>
-
-            <p>
-              We select the configuration based on the
-              technical requirements, operating conditions
-              and specific facility requirements.
-            </p>
-          </div>
-
-          <div className={Styles.solutionsGrid}>
-
-            <article
-              className={Styles.solutionCard}
-              onClick={() => handleNavigation('/products')}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                  handleNavigation('/products');
-                }
-              }}
-            >
-              <div className={Styles.solutionImage}>
-                <img
-                  src="/images/home/product.webp"
-                  alt="Products"
-                  loading="lazy"
-                />
-
-                <div className={Styles.solutionShade} />
-
-                <span>01 / Products</span>
-
-                <b>↗</b>
-              </div>
-
-              <div className={Styles.solutionContent}>
-                <div>
-                  <small>Products</small>
-
-                  <h3>Equipment</h3>
-
-                  <p>
-                    Technical solutions and equipment
-                    for oil and gas facilities.
-                  </p>
-                </div>
-
-                <button type="button">
-                  Learn more
-                  <span>↗</span>
-                </button>
-              </div>
-            </article>
-
-            <article
-              className={Styles.solutionCard}
-              onClick={() => handleNavigation('/services')}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                  handleNavigation('/services');
-                }
-              }}
-            >
-              <div className={Styles.solutionImage}>
-                <img
-                  src="/images/home/services.png"
-                  alt="Services"
-                  loading="lazy"
-                />
-
-                <div className={Styles.solutionShade} />
-
-                <span>02 / Service</span>
-
-                <b>↗</b>
-              </div>
-
-              <div className={Styles.solutionContent}>
-                <div>
-                  <small>Service</small>
-
-                  <h3>Services</h3>
-
-                  <p>
-                    Service, technical support and engineering
-                    assistance throughout the equipment lifecycle.
-                  </p>
-                </div>
-
-                <button type="button">
-                  Learn more
-                  <span>↗</span>
-                </button>
-              </div>
-            </article>
-
-          </div>
-        </div>
-      </section>
-
-      {/* ADVANTAGES */}
-
-      <section
-        className={`${Styles.section} ${Styles.advantagesSection} ${Styles.animateOnScroll}`}
-      >
-        <div className={Styles.container}>
-
-          <div className={Styles.advantagesHeader}>
-            <div>
-              <div className={Styles.kicker}>
-                <span>05</span>
-                <b>Our approach</b>
-              </div>
-
-              <h2 className={Styles.sectionTitle}>
-                Four principles behind
-                <em>our work.</em>
-              </h2>
-            </div>
-
-            <p>
-              We build long-term relationships with our customers
-              and take responsibility not only for delivery,
-              but also for the final result.
-            </p>
-          </div>
-
-          <div className={Styles.advantages}>
-            {ADVANTAGES.map((item) => (
-              <article
-                className={Styles.advantage}
-                key={item.number}
-              >
-                <div>
-                  <span>{item.number}</span>
-                  <b>↗</b>
-                </div>
-
-                <h3>{item.title}</h3>
-
-                <p>{item.text}</p>
-
-                <i />
-              </article>
-            ))}
           </div>
         </div>
       </section>
@@ -630,70 +427,61 @@ export const Home = memo(() => {
           <div className={Styles.newsHeader}>
             <div>
               <div className={Styles.kicker}>
-                <span>06</span>
+                <span>04</span>
                 <b>News</b>
               </div>
 
               <h2 className={Styles.sectionTitle}>
-                What matters — clearly and
-                <em>to the point.</em>
+                Company
+                <em> and industry news.</em>
               </h2>
             </div>
 
-            <button
-              type="button"
-              className={Styles.modernButton}
-              onClick={() => handleNavigation('/news')}
-            >
-              <span>All news</span>
-              <b>↗</b>
-            </button>
           </div>
 
-          <article className={Styles.newsCard}>
-            <div className={Styles.newsImage}>
-              <img
-                src="/images/home/news.webp"
-                alt="EGYPES 2026"
-                loading="lazy"
-              />
-
-              <div className={Styles.newsShade} />
-
-              <span>NEWS / 2026</span>
-            </div>
-
-            <div className={Styles.newsContent}>
-              <div className={Styles.newsMeta}>
-                <span>MARCH 2026</span>
-                <i />
-                <span>EVENTS</span>
+          {latestNews && (
+            <a
+              className={Styles.newsTeaser}
+              href={`/news/?news=${latestNews.id}`}
+              aria-label={`Read news: ${latestNews.title}`}
+            >
+              <span className={Styles.newsTeaserEyebrow}>LATEST NEWS</span>
+              <div className={`${Styles.newsTeaserContent} ${latestNewsPhoto ? Styles.newsTeaserWithImage : ''}`}>
+                {latestNewsPhoto && (
+                  <div className={Styles.newsTeaserImage}>
+                    <img
+                      src={latestNewsPhoto.src}
+                      alt={latestNewsPhoto.alt}
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                <div className={Styles.newsTeaserText}>
+                  <div className={Styles.newsMeta}>
+                    <span>{latestNews.date}</span>
+                    <i />
+                    <span>{latestNews.category}</span>
+                  </div>
+                  <h3>{latestNews.title}</h3>
+                  <p>{latestNews.description}</p>
+                </div>
+                <span className={Styles.newsTeaserAction}>
+                  Read this story <b aria-hidden="true"><ArrowUpRight /></b>
+                </span>
               </div>
+            </a>
+          )}
 
-              <small>Industry / Event</small>
-
-              <h3>
-                "New Technologies" EPE LLC
-                <br />
-                at EGYPES 2026
-              </h3>
-
-              <p>
-                We share highlights from the industry exhibition,
-                new business contacts and the company's areas
-                of development.
-              </p>
-
-              <button
-                type="button"
-                className={Styles.modernButton}
-                onClick={() => handleNavigation('/news')}
-              >
-                <span>Read the news</span>
-                <b>↗</b>
-              </button>
+          <div className={Styles.newsFooter}>
+            <div>
+              <span>MORE UPDATES</span>
+              <p>Explore projects, exhibitions and company news in our archive.</p>
             </div>
-          </article>
+            <a className={Styles.newsAllButton} href="/news/">
+              <span>View all news</span>
+              <b aria-hidden="true">→</b>
+            </a>
+          </div>
 
         </div>
       </section>
@@ -708,20 +496,18 @@ export const Home = memo(() => {
           <div className={Styles.clientsHeader}>
             <div>
               <div className={Styles.kicker}>
-                <span>07</span>
+                <span>05</span>
                 <b>Clients</b>
               </div>
 
               <h2 className={Styles.sectionTitle}>
                 Trusted by
-                <em>industry leaders.</em>
+                <em> industry companies.</em>
               </h2>
             </div>
 
             <p>
-              Our partnerships are built on quality,
-              technical expertise and reliable fulfilment
-              of our commitments.
+              Our partnerships are built on quality, technical expertise and delivering on our commitments.
             </p>
           </div>
 
@@ -742,10 +528,6 @@ export const Home = memo(() => {
             </div>
           </div>
 
-          <div className={Styles.clientsBottom}>
-            <span>Long-term partnerships</span>
-            <span>Trust / Quality / Expertise</span>
-          </div>
         </div>
       </section>
 
@@ -761,19 +543,17 @@ export const Home = memo(() => {
 
             <div className={Styles.faqIntro}>
               <div className={Styles.kicker}>
-                <span>08</span>
+                <span>06</span>
                 <b>FAQ</b>
               </div>
 
               <h2 className={Styles.sectionTitle}>
-                Still have
-                <em>questions?</em>
+                Frequently asked
+                <em> questions.</em>
               </h2>
 
               <p>
-                We have collected answers to the most common
-                questions. If you cannot find the information
-                you need, contact us directly.
+                Find answers to common questions here. If you need more information, contact us directly.
               </p>
 
               <button
@@ -782,20 +562,23 @@ export const Home = memo(() => {
                 onClick={() => handleNavigation('/contact')}
               >
                 <span>Contact us</span>
-                <b>↗</b>
+                <b><ArrowUpRight /></b>
               </button>
             </div>
 
             <div className={Styles.faqList}>
-              {FAQ.map((item) => (
+              {FAQ.map((item, index) => (
                 <details
                   className={Styles.faqItem}
                   key={item.question}
                 >
                   <summary>
-                    <span>{item.question}</span>
+                    <span className={Styles.faqNumber}>
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className={Styles.faqQuestion}>{item.question}</span>
 
-                    <b>+</b>
+                    <b aria-hidden="true">+</b>
                   </summary>
 
                   <div className={Styles.faqAnswer}>
@@ -803,7 +586,7 @@ export const Home = memo(() => {
 
                     <a href={item.link}>
                       {item.linkText}
-                      <span>↗</span>
+                      <span><ArrowUpRight /></span>
                     </a>
                   </div>
                 </details>
