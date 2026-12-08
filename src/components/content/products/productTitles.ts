@@ -6,7 +6,7 @@ export const productTitles = {
   },
   mobile: {
     title: "\"Sputnik-massomer NT.1\"",
-    accent: "the mobile automated group metering skid"
+    accent: "the mobile metering skid"
   },
   ervip: {
     title: "Vortex flow meter",
