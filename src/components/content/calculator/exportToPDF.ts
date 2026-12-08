@@ -54,7 +54,7 @@ export const exportToPDF = (selectedInstallations: any[], totalPrice: number) =>
             ['Shut-off valves', item.fittings?.join(', ') ?? '-'],
             [
               { text: 'Price', bold: true },
-              { text: `${item.price.toLocaleString('ru-RU')} ₽ excl. VAT`, bold: true }
+              { text: `${item.price.toLocaleString('en-US')} ₽ excl. VAT`, bold: true }
             ]
           ]
         },
@@ -66,7 +66,7 @@ export const exportToPDF = (selectedInstallations: any[], totalPrice: number) =>
 
   // 💰 Total
   content.push({
-    text: `Total: ${totalPrice.toLocaleString('ru-RU')} RUB excl. VAT`,
+    text: `Total: ${totalPrice.toLocaleString('en-US')} RUB excl. VAT`,
     fontSize: 16,
     bold: true,
     margin: [0, 20, 0, 0],

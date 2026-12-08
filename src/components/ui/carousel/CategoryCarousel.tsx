@@ -158,7 +158,7 @@ export const CategoryCarouselControls = ({
   labels,
   activeIndex,
   onSelect,
-  groupLabel = 'Выбрать оборудование',
+  groupLabel = 'Select equipment',
 }: CategoryCarouselControlsProps) => (
   <div className={Styles.carouselControls}>
     <div className={Styles.carouselDots} role="group" aria-label={groupLabel}>
@@ -166,7 +166,7 @@ export const CategoryCarouselControls = ({
         <button
           key={`${label}-${index}`}
           type="button"
-          aria-label={`Показать ${index + 1}: ${label}`}
+          aria-label={`Show ${index + 1}: ${label}`}
           aria-current={activeIndex === index ? 'true' : undefined}
           onClick={() => onSelect(index)}
         />
@@ -176,21 +176,21 @@ export const CategoryCarouselControls = ({
     <div className={Styles.carouselNavigation}>
       <button
         type="button"
-        aria-label="Предыдущая карточка"
+        aria-label="Previous card"
         onClick={() => onSelect(activeIndex === 0 ? labels.length - 1 : activeIndex - 1)}
       >
         <CarouselArrow direction="left" />
       </button>
       <button
         type="button"
-        aria-label="Следующая карточка"
+        aria-label="Next card"
         onClick={() => onSelect(activeIndex === labels.length - 1 ? 0 : activeIndex + 1)}
       >
         <CarouselArrow direction="right" />
       </button>
     </div>
 
-    <span className={Styles.carouselHint}>Листайте карточки свайпом</span>
+    <span className={Styles.carouselHint}>Swipe to browse cards</span>
   </div>
 );
 

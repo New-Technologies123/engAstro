@@ -53,7 +53,7 @@ const detailRows = [
   { field: 'fittings', label: 'Shut-off valves' },
 ] as const;
 
-const formatPrice = (value: number) => `${value.toLocaleString('ru-RU')} ₽`;
+const formatPrice = (value: number) => `${value.toLocaleString('en-US')} ₽`;
 
 const formatValue = (value: unknown) => {
   if (Array.isArray(value)) return value.length ? value.join(', ') : '—';

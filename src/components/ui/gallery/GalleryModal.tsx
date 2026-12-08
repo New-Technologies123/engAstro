@@ -74,7 +74,7 @@ export const GalleryModal = ({ openPhotoId, photos, onClose }: TProps) => {
       className={Styles.modalOverlay}
       role="dialog"
       aria-modal="true"
-      aria-label="Просмотр фотографий новости"
+      aria-label="News photo viewer"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose(showPhotoId);
       }}
@@ -85,14 +85,14 @@ export const GalleryModal = ({ openPhotoId, photos, onClose }: TProps) => {
           type="button"
           className={Styles.close}
           onClick={() => onClose(showPhotoId)}
-          aria-label="Закрыть фото"
+          aria-label="Close photo"
         >
           ×
         </button>
 
         <div className={Styles.imageWrapper}>
           {!isImageLoaded && (
-            <div className={Styles.modalPlaceholder} role="status" aria-label="Загрузка фотографии">
+            <div className={Styles.modalPlaceholder} role="status" aria-label="Loading photo">
               <div className={Styles.modalSpinner} />
             </div>
           )}
@@ -119,7 +119,7 @@ export const GalleryModal = ({ openPhotoId, photos, onClose }: TProps) => {
               type="button"
               className={`${Styles.navButton} ${Styles.previous}`}
               onClick={() => move(-1)}
-              aria-label="Предыдущее фото"
+              aria-label="Previous photo"
             >
               ‹
             </button>
@@ -128,7 +128,7 @@ export const GalleryModal = ({ openPhotoId, photos, onClose }: TProps) => {
               type="button"
               className={`${Styles.navButton} ${Styles.next}`}
               onClick={() => move(1)}
-              aria-label="Следующее фото"
+              aria-label="Next photo"
             >
               ›
             </button>

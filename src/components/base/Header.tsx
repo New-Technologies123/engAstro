@@ -266,7 +266,7 @@ const LanguageSwitcher = ({
             : ''
         }
         aria-pressed={lang === 'ru'}
-        aria-label="Русский язык"
+        aria-label="Russian language"
       >
         RU
       </button>

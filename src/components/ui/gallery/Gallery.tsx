@@ -38,11 +38,11 @@ export const Gallery = ({ photos, photoId, onPhotoChange, variant = 'detail', on
           if (onImageClick) onImageClick(event.currentTarget);
           else setIsOpenModal(true);
         }}
-        aria-label={onImageClick ? `Читать новость: ${imageLabel || currentPhoto.alt}` : `Увеличить фото: ${currentPhoto.alt || 'Новость'}`}
+        aria-label={onImageClick ? `Read news: ${imageLabel || currentPhoto.alt}` : `Enlarge photo: ${currentPhoto.alt || 'News'}`}
       >
         <img className={Styles.thumbnail} src={currentPhoto.src} alt={currentPhoto.alt || ''} loading={loading} decoding="async" />
         <span className={Styles.imageOverlay} aria-hidden="true">
-          <span className={Styles.zoomText}>{onImageClick ? 'Читать новость' : 'Увеличить фото'} <ArrowUpRightIcon /></span>
+          <span className={Styles.zoomText}>{onImageClick ? 'Read news' : 'Enlarge photo'} <ArrowUpRightIcon /></span>
         </span>
         {photos.length > 1 && variant !== 'card' && (
           <span className={Styles.photoCounter}>{currentIndex + 1} / {photos.length}</span>
@@ -50,7 +50,7 @@ export const Gallery = ({ photos, photoId, onPhotoChange, variant = 'detail', on
       </button>
 
       {variant === 'card' && photos.length > 1 && (
-        <span className={Styles.visuallyHidden} aria-live="polite">Фото {currentIndex + 1} из {photos.length}</span>
+        <span className={Styles.visuallyHidden} aria-live="polite">Photo {currentIndex + 1} of {photos.length}</span>
       )}
 
       {photos.length > 1 && (
@@ -59,13 +59,13 @@ export const Gallery = ({ photos, photoId, onPhotoChange, variant = 'detail', on
             type="button"
             className={Styles.previous}
             onClick={() => move(-1)}
-            aria-label="Предыдущее фото"
+            aria-label="Previous photo"
           >‹</button>
           <button
             type="button"
             className={Styles.next}
             onClick={() => move(1)}
-            aria-label="Следующее фото"
+            aria-label="Next photo"
           >›</button>
         </>
       )}

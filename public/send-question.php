@@ -14,50 +14,50 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $messageText = htmlspecialchars($data['message'] ?? '');
 
     // ✅ Получаем состояние чекбоксов
-    $agreement = !empty($data['agreement']) ? '✅ ДА' : '❌ НЕТ';
-    $privacyAgreement = !empty($data['privacyAgreement']) ? '✅ ДА' : '❌ НЕТ';
+    $agreement = !empty($data['agreement']) ? '✅ YES' : '❌ NO';
+    $privacyAgreement = !empty($data['privacyAgreement']) ? '✅ YES' : '❌ NO';
 
     // ✅ Метаданные
     $date = date("d.m.Y H:i:s"); // Локальное время
     $dateISO = gmdate("c"); // ISO 8601 (UTC)
-    $policyVersion = 'v1.0 (от 01.04.2024)';
+    $policyVersion = 'v1.0 (1 April 2024)';
     $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
     $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? 'unknown';
-    $referer = $_SERVER['HTTP_REFERER'] ?? 'Прямой переход';
+    $referer = $_SERVER['HTTP_REFERER'] ?? 'Direct visit';
     
     // ✅ Формирование красивого письма
     $message = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
-    $message .= "📨 НОВОЕ ОБРАЩЕНИЕ С САЙТА\n";
+    $message .= "📨 NEW WEBSITE INQUIRY\n";
     $message .= "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n";
     
-    $message .= "👤 ИНФОРМАЦИЯ О ПОЛЬЗОВАТЕЛЕ:\n";
+    $message .= "👤 USER INFORMATION:\n";
     $message .= "────────────────────────────────────────\n";
-    $message .= "Имя: $name\n";
+    $message .= "Name: $name\n";
     $message .= "Email: $email\n";
-    $message .= "Телефон: $phone\n\n";
+    $message .= "Phone: $phone\n\n";
     
-    $message .= "💬 СООБЩЕНИЕ:\n";
+    $message .= "💬 MESSAGE:\n";
     $message .= "────────────────────────────────────────\n";
     $message .= "$messageText\n\n";
     
-    $message .= "✅ СОГЛАСИЯ:\n";
+    $message .= "✅ CONSENT:\n";
     $message .= "────────────────────────────────────────\n";
-    $message .= "Согласие на обработку персональных данных: $agreement\n";
-    $message .= "Ознакомление с политикой конфиденциальности: $privacyAgreement\n\n";
+    $message .= "Consent to personal data processing: $agreement\n";
+    $message .= "Privacy policy acknowledgment: $privacyAgreement\n\n";
     
-    $message .= "📊 ТЕХНИЧЕСКАЯ ИНФОРМАЦИЯ:\n";
+    $message .= "📊 TECHNICAL INFORMATION:\n";
     $message .= "────────────────────────────────────────\n";
-    $message .= "Дата и время: $date\n";
-    $message .= "Временная метка (UTC): $dateISO\n";
-    $message .= "Версия политики конфиденциальности: $policyVersion\n";
-    $message .= "IP-адрес: $ip\n";
-    $message .= "Источник: $referer\n";
+    $message .= "Date and time: $date\n";
+    $message .= "Timestamp (UTC): $dateISO\n";
+    $message .= "Privacy policy version: $policyVersion\n";
+    $message .= "IP address: $ip\n";
+    $message .= "Source: $referer\n";
     $message .= "User-Agent: $userAgent\n";
     $message .= "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n";
 
     // Email получателя
     $to = "nt@tech-new.ru";
-    $subject = "=?UTF-8?B?" . base64_encode("📨 Новое обращение с сайта") . "?=";
+    $subject = "=?UTF-8?B?" . base64_encode("📨 New website inquiry") . "?=";
 
     // Заголовки письма
     $headers = "MIME-Version: 1.0\r\n";
@@ -86,20 +86,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (mail($to, $subject, $message, $headers)) {
         echo json_encode([
             "success" => true,
-            "message" => "Сообщение успешно отправлено"
+            "message" => "Your message has been sent successfully."
         ]);
     } else {
         error_log("Mail send failed to: $to");
         echo json_encode([
             "success" => false,
-            "error" => "Не удалось отправить письмо. Пожалуйста, попробуйте позже."
+            "error" => "Unable to send your message. Please try again later."
         ]);
     }
 
 } else {
     echo json_encode([
         "success" => false,
-        "error" => "Неверный метод запроса. Используйте POST."
+        "error" => "Invalid request method. Use POST."
     ]);
 }
 ?>
